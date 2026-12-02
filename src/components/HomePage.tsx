@@ -5,6 +5,7 @@ import { Hero } from "@/components/hero/Hero";
 import { Interseccion } from "@/components/sections/Interseccion";
 import { Servicios } from "@/components/sections/Servicios";
 import { Metodo } from "@/components/sections/Metodo";
+import { Actividad } from "@/components/sections/Actividad";
 import { Resultado } from "@/components/sections/Resultado";
 import { Perfil } from "@/components/sections/Perfil";
 import { Contacto } from "@/components/sections/Contacto";
@@ -22,11 +23,12 @@ export function HomePage({ locale }: { locale: Locale }) {
         <Hero />
         <Interseccion />
         {/* Perfil sube junto a Servicios: quién hace el trabajo, antes de cómo se hace (revisión general, 12-11).
-            Los fondos alternan desde Servicios: humo, ceniza, humo, ceniza, humo. */}
+            Los fondos alternan desde Servicios: humo, ceniza, humo, ceniza, humo (Actividad), ceniza. */}
         <Servicios />
         <Perfil />
         <Metodo />
         <Resultado />
+        <Actividad />
         <Contacto />
       </main>
       <Footer locale={locale} />

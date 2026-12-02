@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { content } from "@/data/nexus";
+import { talkSlug } from "@/data/actividad";
 import { localeInfo, locales } from "@/data/idiomas";
 
 // /sitemap.xml. Una entrada por idioma, cada una con sus versiones en los otros idiomas (los mismos hreflang
@@ -7,8 +8,8 @@ import { localeInfo, locales } from "@/data/idiomas";
 // No lleva fecha de modificación: una fecha que cambia en cada despliegue sin que cambie el contenido
 // hace que los buscadores dejen de confiar en ella.
 
-/** Rutas del sitio en español, sin prefijo de idioma. Hoy solo existe la portada. */
-const pages = ["/"] as const;
+/** Rutas del sitio en español, sin prefijo de idioma. */
+const pages = ["/", `/${talkSlug}`] as const;
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const base = content.es.site.url;

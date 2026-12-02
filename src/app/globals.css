@@ -453,12 +453,41 @@
    "FORENSIC FIRE" (13) sale más grande y llena un ancho parecido. El tope en svh evita que, en pantallas anchas
    y bajas, el título empuje los botones fuera de la primera pantalla. */
 .nx-hero-titulo {
-  --nx-letra: calc(var(--nx-letras, 17) * 0.42);
+  --nx-letra: calc(var(--nx-letras-3, 20) * 0.42);
   font-size: calc(90vw / var(--nx-letra));
 }
 
+/* Tres tramos: uno por línea en celular; desde 640 px los dos primeros comparten la primera línea. */
+.nx-hero-lineas {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
 @media (min-width: 640px) {
+  .nx-hero-lineas {
+    display: grid;
+    grid-template-columns: auto auto;
+    justify-content: center;
+    column-gap: 0.22em;
+  }
+
+  /* La línea de abajo puede ser más ancha y estirar las columnas: así los dos tramos quedan juntos y centrados. */
+  .nx-hero-lineas > :first-child {
+    justify-self: end;
+  }
+
+  .nx-hero-lineas > :nth-child(2) {
+    justify-self: start;
+  }
+
+  .nx-hero-lineas > :last-child {
+    grid-column: 1 / -1;
+    justify-self: center;
+  }
+
   .nx-hero-titulo {
+    --nx-letra: calc(var(--nx-letras-2, 25) * 0.42);
     font-size: min(88.5vw / var(--nx-letra), 19svh);
   }
 }

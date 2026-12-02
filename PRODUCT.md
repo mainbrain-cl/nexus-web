@@ -33,6 +33,7 @@ Su director técnico, Domingo Soto Gamé, es a la vez abogado (desde 1997) e inv
 
 ## Operating Context
 
+- Dos líneas al mismo nivel (Domingo, 25-11): investigación de incendios y auditoría de informes. El título de la portada nombra las dos y Servicios abre con ambas.
 - Siete servicios en el sitio: auditoría técnica de informes periciales, revisión independiente antes de la entrega (nuevo, pensado para investigadores), consultoría técnica para litigación, revisión técnica de pericias controvertidas, investigación de incendios, asesoría prejudicial estratégica y formación especializada (capacitaciones).
 - Marco de trabajo: NFPA 921 (guía de investigación de incendios y explosiones) y NFPA 1033 (competencia profesional del investigador).
 - Contacto: Domingo Soto Gamé, +56 9 9883 5977, domingosoto@nexuschile.net, nexuschile.net, Valdivia, Chile.
@@ -48,12 +49,13 @@ Su director técnico, Domingo Soto Gamé, es a la vez abogado (desde 1997) e inv
 - Nombre: NEXUS, con la X en dorado. El logo aún no llega en SVG.
 - Paleta del material entregado: azul marino profundo, dorado arena y blanco. La hero aprobada vive en un mundo oscuro de humo y brasas.
 - Lemas del brochure: "Método científico. Utilidad jurídica." y "Evidencia · Análisis · Contexto · Decisiones".
-- Hero aprobada por Aaron: `referencias/hero-diseno.png`. Desde el 20-11 la portada no lleva la foto de Domingo (él la prefiere en el interior, no al inicio) y el título es "Auditoría forense de incendios"; la referencia vale por el mundo de humo y brasas, no por la composición.
+- Hero aprobada por Aaron: `referencias/hero-diseno.png`. Desde el 20-11 la portada no lleva la foto de Domingo (él la prefiere en el interior, no al inicio) y el título fue "Auditoría forense de incendios" hasta el 02-12, cuando pasó a "Investigación y auditoría forense de incendios"; la referencia vale por el mundo de humo y brasas, no por la composición.
 
 ## Evidence on Hand
 
 - Foto de Domingo con uniforme IAAI, en el PDF (1062×1536, fondo claro). Se recortó para la web.
 - Credenciales: IAAI-FIT; miembro de IAAI, Capítulo 82 Chile; formación en la Academia Nacional de Bomberos (2011), en el Cuerpo de Bomberos de Santiago (Nivel II, 2023) y en IAAI (incendios forestales, 2023).
+- Exposición en las 5as Conferencias de Investigación de Incendios (IAAI Capítulo 82 Chile, Villa Alemana, noviembre de 2026), con presentación y fotos enviadas por Domingo.
 - No hay casos, testimonios ni clientes publicables. **No inventarlos.**
 - El uso de los logos de IAAI está pendiente de autorización.
 
