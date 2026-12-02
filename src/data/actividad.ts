@@ -26,7 +26,7 @@ const VERA_URL =
 // los sellos IAAI del archivo venían con las letras deformadas.
 const photoFiles = {
   relator: { src: "/actividad/domingo-relator.webp", width: 1200, height: 1500 },
-  codding: { src: "/actividad/domingo-codding.webp", width: 720, height: 470 },
+  codding: { src: "/actividad/domingo-codding-2.webp", width: 1000, height: 904 },
   afiche: { src: "/actividad/conferencias.webp", width: 1303, height: 376 },
 };
 type PhotoId = keyof typeof photoFiles;
@@ -36,13 +36,13 @@ type Block = { title: string; paragraphs: string[]; list?: { term: string; text:
 type Texts = {
   home: {
     title: Tuple<string, 2>;
-    event: string;
     talk: string;
-    text: string;
+    /** Conferencia y lugar con fecha, cada uno con su ícono. */
+    facts: Tuple<string, 2>;
     cta: string;
     topicsTitle: string;
-    topicsText: string;
-    topics: Tuple<{ name: string; text: string }, 4>;
+    /** `short` y `detail` van en la tarjeta de la portada, con las palabras de Domingo; `name` y `text`, completos, en el artículo. */
+    topics: Tuple<{ short: string; detail: string; name: string; text: string }, 4>;
   };
   photoAlts: Record<PhotoId, string>;
   article: {
@@ -66,24 +66,22 @@ type Texts = {
 const es: Texts = {
   home: {
     title: ["De la investigación", "al tribunal"],
-    event: "5as Conferencias de Investigación de Incendios\nIAAI Capítulo 82 Chile · Villa Alemana, noviembre de 2026",
     talk: "El desafío jurídico del informe pericial de incendios",
-    text: "Domingo Soto Gamé expuso ante el Capítulo 82 Chile de la IAAI sobre **cómo una investigación llega a ser prueba pericial** y qué necesita un juez para comprenderla y valorarla.",
+    facts: ["5as Conferencias IAAI Chile", "Villa Alemana, noviembre de 2026"],
     cta: "Leer el resumen",
     topicsTitle: "Temas en preparación",
-    topicsText: "Lo que Domingo está estudiando, en el cruce entre lo técnico y lo jurídico.",
     topics: [
       {
-        name: "NFPA 1033 y calificación del perito en Chile",
+        short: "NFPA 1033", detail: "Calificación del perito en Chile", name: "NFPA 1033 y calificación del perito en Chile",
         text: "Estudiar la relación entre las competencias exigidas por la norma, especialmente su capítulo 8, y los requisitos chilenos.",
       },
-      { name: "Cadena de custodia y peritos privados", text: "Analizar diferencias y exigencias aplicables a peritos privados y del sistema público." },
+      { short: "Cadena de custodia", detail: "Peritos privados", name: "Cadena de custodia y peritos privados", text: "Analizar diferencias y exigencias aplicables a peritos privados y del sistema público." },
       {
-        name: "Peritos de incendio y nóminas de las Cortes de Apelaciones",
+        short: "Cortes de Apelaciones", detail: "Peritos de incendio y nóminas", name: "Peritos de incendio y nóminas de las Cortes de Apelaciones",
         text: "Examinar los requisitos de incorporación y la conveniencia de exigir competencias específicas en investigación de incendios.",
       },
       {
-        name: "Confrontación de peritos en juicio",
+        short: "Confrontación en juicio", detail: "Peritos y metapericia", name: "Confrontación de peritos en juicio",
         text: "Estudiar la naturaleza de la metapericia: revisión crítica de una pericia existente o elaboración de un nuevo informe pericial.",
       },
     ],
@@ -207,26 +205,24 @@ const es: Texts = {
 const en: Texts = {
   home: {
     title: ["From investigation", "to the courtroom"],
-    event: "5th Fire Investigation Conferences\nIAAI Chapter 82 Chile · Villa Alemana, November 2026",
     talk: "The legal challenge of the fire expert report",
-    text: "Domingo Soto Gamé spoke to IAAI Chapter 82 Chile about **how an investigation becomes expert evidence** and what a judge needs in order to understand and weigh it.",
+    facts: ["5th IAAI Chile Conferences", "Villa Alemana, November 2026"],
     cta: "Read the summary",
     topicsTitle: "Topics in preparation",
-    topicsText: "What Domingo is studying, where the technical meets the legal.",
     topics: [
       {
-        name: "NFPA 1033 and expert qualification in Chile",
+        short: "NFPA 1033", detail: "Expert qualification in Chile", name: "NFPA 1033 and expert qualification in Chile",
         text: "Studying how the competencies required by the standard, especially its chapter 8, relate to Chilean requirements.",
       },
-      { name: "Chain of custody and private experts", text: "Analyzing the differences and requirements that apply to private experts and those in the public system." },
+      { short: "Chain of custody", detail: "Private experts", name: "Chain of custody and private experts", text: "Analyzing the differences and requirements that apply to private experts and those in the public system." },
       {
         // REVISAR: "nóminas de las Cortes de Apelaciones" como "Courts of Appeals expert rosters".
-        name: "Fire experts and the Courts of Appeals rosters",
+        short: "Courts of Appeals", detail: "Fire experts and rosters", name: "Fire experts and the Courts of Appeals rosters",
         text: "Examining the requirements for inclusion and whether it is advisable to require specific fire investigation competencies.",
       },
       {
         // REVISAR: "confrontación de peritos" y "metapericia".
-        name: "Confrontation of experts at trial",
+        short: "Confrontation at trial", detail: "Experts and metapericia", name: "Confrontation of experts at trial",
         text: "Studying the nature of the expert review of expert work (metapericia): a critical review of existing expert work, or a new expert report.",
       },
     ],
@@ -351,26 +347,24 @@ const en: Texts = {
 const pt: Texts = {
   home: {
     title: ["Da investigação", "ao tribunal"],
-    event: "5as Conferências de Investigação de Incêndios\nIAAI Capítulo 82 Chile · Villa Alemana, novembro de 2026",
     talk: "O desafio jurídico do laudo pericial de incêndios",
-    text: "Domingo Soto Gamé falou ao Capítulo 82 Chile da IAAI sobre **como uma investigação se torna prova pericial** e o que um juiz precisa para compreendê-la e valorá-la.",
+    facts: ["5as Conferências IAAI Chile", "Villa Alemana, novembro de 2026"],
     cta: "Ler o resumo",
     topicsTitle: "Temas em preparação",
-    topicsText: "O que Domingo está estudando, no encontro entre o técnico e o jurídico.",
     topics: [
       {
-        name: "NFPA 1033 e qualificação do perito no Chile",
+        short: "NFPA 1033", detail: "Qualificação do perito no Chile", name: "NFPA 1033 e qualificação do perito no Chile",
         text: "Estudar a relação entre as competências exigidas pela norma, especialmente seu capítulo 8, e os requisitos chilenos.",
       },
-      { name: "Cadeia de custódia e peritos privados", text: "Analisar diferenças e exigências aplicáveis a peritos privados e do sistema público." },
+      { short: "Cadeia de custódia", detail: "Peritos privados", name: "Cadeia de custódia e peritos privados", text: "Analisar diferenças e exigências aplicáveis a peritos privados e do sistema público." },
       {
         // REVISAR: "nóminas de las Cortes de Apelaciones".
-        name: "Peritos de incêndio e listas das Cortes de Apelações",
+        short: "Cortes de Apelações", detail: "Peritos de incêndio e listas", name: "Peritos de incêndio e listas das Cortes de Apelações",
         text: "Examinar os requisitos de inclusão e a conveniência de exigir competências específicas em investigação de incêndios.",
       },
       {
         // REVISAR: "confrontación de peritos" y "metapericia".
-        name: "Confronto de peritos em juízo",
+        short: "Confronto em juízo", detail: "Peritos e metaperícia", name: "Confronto de peritos em juízo",
         text: "Estudar a natureza da metaperícia: revisão crítica de uma perícia existente ou elaboração de um novo laudo pericial.",
       },
     ],

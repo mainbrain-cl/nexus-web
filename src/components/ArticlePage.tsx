@@ -67,7 +67,7 @@ function schema(locale: Locale) {
 const photoClass = "block w-full rounded-[1.25rem] object-cover sm:rounded-[1.75rem]";
 
 export function ArticlePage({ locale }: { locale: Locale }) {
-  const { article, photos } = activity(locale);
+  const { article, home: activityHome, photos } = activity(locale);
   const { a11y, navCta, site } = content[locale];
   const home = localeInfo[locale].path;
 
@@ -129,6 +129,18 @@ export function ArticlePage({ locale }: { locale: Locale }) {
                 {article.quote}
                 <footer className="mt-4 text-[1rem] font-normal text-gris">{contact.name}</footer>
               </blockquote>
+
+              <section className="mt-12">
+                <h2 className="text-[1.55rem] leading-snug font-semibold text-hueso sm:text-[1.75rem]">{activityHome.topicsTitle}</h2>
+                <dl className="mt-5 grid gap-5">
+                  {activityHome.topics.map((topic) => (
+                    <div key={topic.name}>
+                      <dt className="text-[1.05rem] font-semibold text-oro-claro">{topic.name}</dt>
+                      <dd className="mt-1 text-[1.05rem] leading-[1.7] text-hueso/85">{topic.text}</dd>
+                    </div>
+                  ))}
+                </dl>
+              </section>
 
               <section className="mt-12">
                 <h2 className="text-[1.1rem] font-semibold text-hueso">{article.sourcesTitle}</h2>
