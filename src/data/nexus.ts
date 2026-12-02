@@ -494,7 +494,7 @@ const en: Texts = {
   site: {
     // REVISAR: "Evaluación pericial" va como "expert review", el término usual en EE. UU. para la evaluación del
     // trabajo de un perito.
-    title: "Fire investigation and forensic audit | NEXUS Chile",
+    title: "Fire investigation and forensic fire audit | NEXUS Chile",
     description:
       "Fire investigation and independent evaluation of expert reports. Domingo Soto Gamé, attorney (Chile) and fire investigator, IAAI-FIT. Chile and abroad.",
     tagline: "Scientific method. Legal value.",
@@ -513,7 +513,7 @@ const en: Texts = {
     backHome: "back to top",
   },
   hero: {
-    titleLines: ["Fire", "investigation", "and forensic audit"],
+    titleLines: ["Fire", "investigation", "and forensic fire audit"],
     roleLines: ["Specialist advice on fire investigation", "Independent expert evaluation"],
     tags: ["Chilean attorney since 1997", "IAAI-FIT", "NFPA 921 method", "Fire investigator since 2012"],
     primaryCta: "Request a consultation",
@@ -710,7 +710,7 @@ const en: Texts = {
     text: "The link may be mistyped, or the page may have moved.",
     back: "Back to home",
   },
-  ogAlt: "NEXUS: Fire investigation and forensic audit. Domingo Soto Gamé",
+  ogAlt: "NEXUS: Fire investigation and forensic fire audit. Domingo Soto Gamé",
 };
 
 // ---------- Português (Brasil) ----------

@@ -14,8 +14,10 @@ import { Rich } from "./ui/Rich";
 
 /** Reemplaza por completo la canónica, los hreflang y Open Graph de la portada, que se heredan del layout. */
 export function articleMetadata(locale: Locale): Metadata {
-  const { article, photos } = activity(locale);
-  const image = { url: photos.relator.src, width: photos.relator.width, height: photos.relator.height, alt: photos.relator.alt };
+  const { article } = activity(locale);
+  // La del idioma (1200×630): la foto es vertical y las redes le cortarían la cara.
+  const { og } = content[locale];
+  const image = { url: og.image, width: og.width, height: og.height, alt: og.alt };
   return {
     title: article.metaTitle,
     description: article.description,
@@ -34,7 +36,6 @@ export function articleMetadata(locale: Locale): Metadata {
       alternateLocale: locales.filter((l) => l !== locale).map((l) => localeInfo[l].ogLocale),
       type: "article",
       publishedTime: talkPublished,
-      authors: [contact.name],
       siteName: content[locale].site.name,
       images: [image],
     },
@@ -56,7 +57,9 @@ function schema(locale: Locale) {
     datePublished: talkPublished,
     image: `${site}${photos.relator.src}`,
     mainEntityOfPage: url,
-    author: { "@type": "Person", "@id": `${site}/#domingo-soto-game`, name: contact.name },
+    // El resumen lo publica NEXUS; Domingo es el expositor.
+    author: { "@type": "ProfessionalService", "@id": `${site}/#nexus`, name: content[locale].site.name, url: `${site}/` },
+    about: { "@type": "Person", "@id": `${site}/#domingo-soto-game`, name: contact.name },
     publisher: { "@type": "ProfessionalService", "@id": `${site}/#nexus`, name: content[locale].site.name, url: `${site}/` },
   };
 }
@@ -124,6 +127,7 @@ export function ArticlePage({ locale }: { locale: Locale }) {
 
               <blockquote className="rounded-[1.5rem] bg-humo p-7 text-[1.35rem] leading-snug font-semibold text-hueso [text-wrap:balance] sm:p-9 sm:text-[1.55rem]">
                 {article.quote}
+                <footer className="mt-4 text-[1rem] font-normal text-gris">{contact.name}</footer>
               </blockquote>
 
               <section className="mt-12">
@@ -144,7 +148,7 @@ export function ArticlePage({ locale }: { locale: Locale }) {
               </section>
             </div>
 
-            <aside className="lg:sticky lg:top-28 lg:self-start">
+            <aside>
               {/* eslint-disable-next-line @next/next/no-img-element -- sin optimizador de imágenes */}
               <img {...photos.afiche} alt={photos.afiche.alt} loading="lazy" decoding="async" className={`${photoClass} mb-5 max-lg:max-w-[420px]`} />
               <figure>
@@ -152,7 +156,7 @@ export function ArticlePage({ locale }: { locale: Locale }) {
                 <img {...photos.codding} alt={photos.codding.alt} loading="lazy" decoding="async" className={`${photoClass} max-lg:max-w-[420px]`} />
                 <figcaption className="mt-3 text-[0.95rem] leading-relaxed text-gris">{article.coddingCaption}</figcaption>
               </figure>
-              <div className="mt-8 rounded-[1.5rem] bg-humo p-6 sm:p-7">
+              <div className="mt-8 rounded-[1.5rem] bg-humo p-6 sm:p-7 lg:sticky lg:top-28">
                 <p className="text-[1.2rem] leading-snug font-semibold text-hueso [text-wrap:balance]">{article.cta.title}</p>
                 <p className="mt-2 text-[1rem] leading-relaxed text-gris">{article.cta.text}</p>
                 <a href={`${home}#contacto`} className="btn btn-oro mt-5 h-14 w-full px-6 text-[0.85rem]">

@@ -55,7 +55,7 @@ Su director técnico, Domingo Soto Gamé, es a la vez abogado (desde 1997) e inv
 
 - Foto de Domingo con uniforme IAAI, en el PDF (1062×1536, fondo claro). Se recortó para la web.
 - Credenciales: IAAI-FIT; miembro de IAAI, Capítulo 82 Chile; formación en la Academia Nacional de Bomberos (2011), en el Cuerpo de Bomberos de Santiago (Nivel II, 2023) y en IAAI (incendios forestales, 2023).
-- Exposición en las 5as Conferencias de Investigación de Incendios (IAAI Capítulo 82 Chile, Villa Alemana, noviembre de 2026), con presentación y fotos enviadas por Domingo. Cuatro temas en preparación: los escribe él, con NFPA 1033, NFPA 921, revistas indexadas y jurisprudencia de los últimos cinco años.
+- Exposición en las 5as Conferencias de Investigación de Incendios (IAAI Capítulo 82 Chile, Villa Alemana, noviembre de 2026), con presentación y fotos enviadas por Domingo.
 - No hay casos, testimonios ni clientes publicables. **No inventarlos.**
 - El uso de los logos de IAAI está pendiente de autorización.
 

@@ -26,7 +26,7 @@ const VERA_URL =
 // los sellos IAAI del archivo venían con las letras deformadas.
 const photoFiles = {
   relator: { src: "/actividad/domingo-relator.webp", width: 1200, height: 1500 },
-  codding: { src: "/actividad/domingo-codding.webp", width: 720, height: 900 },
+  codding: { src: "/actividad/domingo-codding.webp", width: 720, height: 470 },
   afiche: { src: "/actividad/conferencias.webp", width: 1303, height: 376 },
 };
 type PhotoId = keyof typeof photoFiles;
@@ -68,23 +68,23 @@ const es: Texts = {
     title: ["De la investigación", "al tribunal"],
     event: "5as Conferencias de Investigación de Incendios\nIAAI Capítulo 82 Chile · Villa Alemana, noviembre de 2026",
     talk: "El desafío jurídico del informe pericial de incendios",
-    text: "Domingo Soto Gamé expuso ante investigadores de incendios sobre **cómo una investigación llega a ser prueba pericial** y qué necesita un juez para comprenderla y valorarla.",
+    text: "Domingo Soto Gamé expuso ante el Capítulo 82 Chile de la IAAI sobre **cómo una investigación llega a ser prueba pericial** y qué necesita un juez para comprenderla y valorarla.",
     cta: "Leer el resumen",
     topicsTitle: "Temas en preparación",
-    topicsText: "Próximas publicaciones de Domingo, en el cruce entre lo técnico y lo jurídico.",
+    topicsText: "Lo que Domingo está estudiando, en el cruce entre lo técnico y lo jurídico.",
     topics: [
       {
         name: "NFPA 1033 y calificación del perito en Chile",
-        text: "La relación entre las competencias que exige la norma, especialmente su capítulo 8, y los requisitos chilenos.",
+        text: "Estudiar la relación entre las competencias exigidas por la norma, especialmente su capítulo 8, y los requisitos chilenos.",
       },
-      { name: "Cadena de custodia y peritos privados", text: "Diferencias y exigencias aplicables a peritos privados y del sistema público." },
+      { name: "Cadena de custodia y peritos privados", text: "Analizar diferencias y exigencias aplicables a peritos privados y del sistema público." },
       {
         name: "Peritos de incendio y nóminas de las Cortes de Apelaciones",
-        text: "Los requisitos de incorporación y la conveniencia de exigir competencias específicas en investigación de incendios.",
+        text: "Examinar los requisitos de incorporación y la conveniencia de exigir competencias específicas en investigación de incendios.",
       },
       {
         name: "Confrontación de peritos en juicio",
-        text: "La naturaleza de la metapericia: revisión crítica de una pericia existente o elaboración de un nuevo informe pericial.",
+        text: "Estudiar la naturaleza de la metapericia: revisión crítica de una pericia existente o elaboración de un nuevo informe pericial.",
       },
     ],
   },
@@ -106,7 +106,7 @@ const es: Texts = {
       {
         title: "Investigar pensando en quien va a leer",
         paragraphs: [
-          "Investigar un incendio es un proceso científico y técnico orientado a determinar su origen y su causa. Sus conclusiones pueden tener **efectos jurídicos y, eventualmente, judiciales**. Por eso el investigador debe documentar, explicar y fundamentar su trabajo de forma clara para quienes no tienen sus conocimientos.",
+          "Investigar un incendio o una explosión es un proceso científico y técnico orientado a determinar su origen y su causa. Sus conclusiones pueden tener **efectos jurídicos y, eventualmente, judiciales**. Por eso el investigador debe documentar, explicar y fundamentar su trabajo de forma clara para quienes no tienen sus conocimientos.",
           "Tres problemas distintos pueden afectar la valoración que un tribunal haga de una pericia:",
         ],
         list: [
@@ -126,7 +126,7 @@ const es: Texts = {
       {
         title: "Dos sesgos que conviene reconocer",
         paragraphs: [
-          "Un sesgo cognitivo es una desviación sistemática al procesar información, juzgar o decidir. Dos importan especialmente y pueden coexistir: la expectativa lleva a una hipótesis prematura y la confirmación la refuerza durante la investigación.",
+          "Un sesgo cognitivo es una desviación sistemática al procesar información, juzgar o decidir. Dos de ellos pueden coexistir: la expectativa puede llevar a una hipótesis prematura y la confirmación puede reforzarla durante la investigación.",
         ],
         list: [
           {
@@ -147,7 +147,7 @@ const es: Texts = {
         list: [
           { term: "Prueba", text: "La actividad que aporta y examina información en el proceso, para establecer los hechos relevantes." },
           { term: "Medio de prueba", text: "El elemento que se incorpora al proceso y sirve de fundamento para tener, o no, los hechos por acreditados." },
-          { term: "Prueba pericial", text: "El medio que aporta conocimientos especializados de una ciencia, arte, técnica u oficio, mediante un experto." },
+          { term: "Prueba pericial", text: "El medio que aporta conocimientos especializados de una ciencia, arte, técnica u oficio, mediante un experto. En el modelo penal acusatorio se produce, por regla general, con la declaración del perito en juicio." },
           { term: "Valoración", text: "El razonamiento con que el tribunal determina la fuerza probatoria de los medios, individualmente y en conjunto." },
           {
             term: "Sana crítica",
@@ -177,13 +177,13 @@ const es: Texts = {
       {
         title: "Daubert y la sana crítica",
         paragraphs: [
-          "En Estados Unidos, el estándar Daubert (1993) controla la **admisibilidad** de la prueba científica: si la hipótesis puede contrastarse, la revisión por pares, la tasa de error y la aceptación en la comunidad científica. En Chile, la sana crítica rige la **valoración** judicial de la prueba.",
-          "Daubert no es vinculante en Chile y su control no equivale a esa valoración. Pero hay un punto de encuentro: una conclusión pericial requiere datos, un método confiable y una justificación que se pueda examinar.",
+          "En Estados Unidos, Daubert (1993) controla la **admisibilidad y la confiabilidad** de la prueba científica, con criterios orientativos: la posibilidad de contrastar la hipótesis, la revisión por pares y publicación, la tasa de error y los estándares aplicables, y la aceptación en la comunidad científica. En Chile, el artículo 297 del Código Procesal Penal dispone la **valoración** de la prueba conforme a la sana crítica.",
+          "Daubert pertenece al common law estadounidense, no es vinculante en Chile y su control de admisibilidad no equivale a esa valoración. Pero hay un punto de encuentro: una conclusión pericial requiere datos, un método confiable y una justificación que se pueda examinar.",
         ],
         closing: "Una buena pericia distingue lo observado, la regla utilizada y la conclusión, e informa sus límites y las hipótesis alternativas.",
       },
     ],
-    quote: "La pregunta no debería ser «¿qué evidencia confirma mi hipótesis?», sino «¿qué evidencia podría demostrar que estoy equivocado?».",
+    quote: "La pregunta fundamental del investigador no debería ser «¿qué evidencia confirma mi hipótesis?», sino «¿qué evidencia podría demostrar que estoy equivocado?».",
     sourcesTitle: "Fuentes citadas en la exposición",
     sources: [
       { text: "NFPA 921, Guía para la investigación de incendios y explosiones, edición 2024 (4.3.9 y 4.3.10)." },
@@ -206,28 +206,28 @@ const es: Texts = {
 
 const en: Texts = {
   home: {
-    title: ["From the fire scene", "to the courtroom"],
+    title: ["From investigation", "to the courtroom"],
     event: "5th Fire Investigation Conferences\nIAAI Chapter 82 Chile · Villa Alemana, November 2026",
     talk: "The legal challenge of the fire expert report",
-    text: "Domingo Soto Gamé spoke to fire investigators about **how an investigation becomes expert evidence** and what a judge needs in order to understand and weigh it.",
+    text: "Domingo Soto Gamé spoke to IAAI Chapter 82 Chile about **how an investigation becomes expert evidence** and what a judge needs in order to understand and weigh it.",
     cta: "Read the summary",
     topicsTitle: "Topics in preparation",
-    topicsText: "Domingo's upcoming publications, where the technical meets the legal.",
+    topicsText: "What Domingo is studying, where the technical meets the legal.",
     topics: [
       {
         name: "NFPA 1033 and expert qualification in Chile",
-        text: "How the competencies required by the standard, especially its chapter 8, relate to Chilean requirements.",
+        text: "Studying how the competencies required by the standard, especially its chapter 8, relate to Chilean requirements.",
       },
-      { name: "Chain of custody and private experts", text: "Differences and requirements for private experts and those in the public system." },
+      { name: "Chain of custody and private experts", text: "Analyzing the differences and requirements that apply to private experts and those in the public system." },
       {
         // REVISAR: "nóminas de las Cortes de Apelaciones" como "Courts of Appeals expert rosters".
         name: "Fire experts and the Courts of Appeals rosters",
-        text: "The requirements for inclusion and the case for requiring specific fire investigation competencies.",
+        text: "Examining the requirements for inclusion and whether it is advisable to require specific fire investigation competencies.",
       },
       {
         // REVISAR: "confrontación de peritos" y "metapericia".
-        name: "Opposing experts at trial",
-        text: "The nature of the meta-expert report: a critical review of existing expert work, or a new expert report.",
+        name: "Confrontation of experts at trial",
+        text: "Studying the nature of the expert review of expert work (metapericia): a critical review of existing expert work, or a new expert report.",
       },
     ],
   },
@@ -237,7 +237,7 @@ const en: Texts = {
     afiche: "Poster of the 5th Fire Investigation Conferences, IAAI Chapter 82 Chile",
   },
   article: {
-    metaTitle: "From fire scene to courtroom: the expert report | NEXUS Chile",
+    metaTitle: "From investigation to courtroom: the expert report | NEXUS Chile",
     description:
       "Scientific method, bias and the weighing of expert evidence: summary of Domingo Soto Gamé's talk at the 5th Fire Investigation Conferences, IAAI Chile.",
     back: "Back to home",
@@ -249,7 +249,7 @@ const en: Texts = {
       {
         title: "Investigating with the reader in mind",
         paragraphs: [
-          "Investigating a fire is a scientific and technical process aimed at determining its origin and cause. Its conclusions may have **legal and, eventually, judicial effects**. Investigators must therefore document, explain and support their work clearly for people who do not share their expertise.",
+          "Investigating a fire or explosion is a scientific and technical process aimed at determining its origin and cause. Its conclusions may have **legal and possibly judicial effects**. Investigators must therefore document, explain and support their work clearly for people who do not share their expertise.",
           "Three different problems can affect how a court weighs expert work:",
         ],
         list: [
@@ -263,13 +263,13 @@ const en: Texts = {
         paragraphs: [
           "The NFPA 921 guide offers a systematic framework based on the scientific method. An investigation carried out and documented under it **can be reviewed and understood** by attorneys, prosecutors and, above all, judges.",
           "The method does more than organize the work: it requires separating the data from the conclusions drawn from them. A conclusion should not come from a personal impression, but from a process that can be explained and tested.",
-          "To weigh an expert's opinion, the judge needs to understand two things: **what the expert concluded and how that conclusion was soundly reached.**",
+          "To weigh an expert's opinion, the judge needs to understand two things: **what the expert concluded and how, and on what grounds, that conclusion was reached.**",
         ],
       },
       {
         title: "Two biases worth recognizing",
         paragraphs: [
-          "A cognitive bias is a systematic deviation when processing information, judging or deciding. Two matter most here, and they can coexist: expectation leads to a premature hypothesis, and confirmation reinforces it during the investigation.",
+          "A cognitive bias is a systematic deviation when processing information, judging or deciding. Two of them can coexist: expectation may lead to a premature hypothesis, and confirmation may reinforce it during the investigation.",
         ],
         list: [
           {
@@ -286,11 +286,11 @@ const en: Texts = {
       },
       {
         title: "The report in the legal setting",
-        paragraphs: ["An investigator's work can become legally relevant, in or out of court. These concepts of Chilean law help explain how it is examined:"],
+        paragraphs: ["An investigator's work can become legally relevant, in or out of court. These concepts help explain how it is examined:"],
         list: [
           { term: "Proof", text: "The activity of providing and examining information in the proceedings to establish the relevant facts." },
           { term: "Means of proof", text: "The element brought into the proceedings as a basis for finding the facts established, or not." },
-          { term: "Expert evidence", text: "The means that provides specialized knowledge of a science, art, technique or trade, through an expert." },
+          { term: "Expert evidence", text: "The means that provides specialized knowledge of a science, art, technique or trade, through an expert. In the adversarial criminal model it is produced, as a general rule, through the expert's testimony at trial." },
           { term: "Weighing", text: "The reasoning by which the court determines the probative value of the evidence, individually and as a whole." },
           {
             // REVISAR: "sana crítica" como "sound judgment (sana crítica)".
@@ -321,13 +321,13 @@ const en: Texts = {
       {
         title: "Daubert and sana crítica",
         paragraphs: [
-          "In the United States, the Daubert standard (1993) controls the **admissibility** of scientific evidence: whether the hypothesis can be tested, peer review, error rate and acceptance in the scientific community. In Chile, sana crítica governs how judges **weigh** the evidence.",
-          "Daubert is not binding in Chile, and its control is not equivalent to that weighing. But there is common ground: an expert conclusion requires data, a reliable method and a justification that can be examined.",
+          "In the United States, Daubert (1993) controls the **admissibility and reliability** of scientific evidence, with guiding criteria: whether the hypothesis can be tested, peer review and publication, error rate and applicable standards, and acceptance in the scientific community. In Chile, article 297 of the Code of Criminal Procedure provides for **weighing** the evidence under sana crítica.",
+          "Daubert belongs to U.S. common law, is not binding in Chile, and its control of admissibility is not equivalent to that weighing. But there is common ground: an expert conclusion requires data, a reliable method and a justification that can be examined.",
         ],
         closing: "Good expert work separates what was observed, the rule applied and the conclusion, and states its limits and the alternative hypotheses.",
       },
     ],
-    quote: "The question should not be “what evidence confirms my hypothesis?” but “what evidence could show that I am wrong?”",
+    quote: "The investigator's fundamental question should not be “what evidence confirms my hypothesis?” but “what evidence could show that I am wrong?”",
     sourcesTitle: "Sources cited in the talk",
     sources: [
       { text: "NFPA 921, Guide for Fire and Explosion Investigations, 2024 edition (4.3.9 and 4.3.10)." },
@@ -353,25 +353,25 @@ const pt: Texts = {
     title: ["Da investigação", "ao tribunal"],
     event: "5as Conferências de Investigação de Incêndios\nIAAI Capítulo 82 Chile · Villa Alemana, novembro de 2026",
     talk: "O desafio jurídico do laudo pericial de incêndios",
-    text: "Domingo Soto Gamé falou a investigadores de incêndios sobre **como uma investigação se torna prova pericial** e o que um juiz precisa para compreendê-la e valorá-la.",
+    text: "Domingo Soto Gamé falou ao Capítulo 82 Chile da IAAI sobre **como uma investigação se torna prova pericial** e o que um juiz precisa para compreendê-la e valorá-la.",
     cta: "Ler o resumo",
     topicsTitle: "Temas em preparação",
-    topicsText: "Próximas publicações de Domingo, no encontro entre o técnico e o jurídico.",
+    topicsText: "O que Domingo está estudando, no encontro entre o técnico e o jurídico.",
     topics: [
       {
         name: "NFPA 1033 e qualificação do perito no Chile",
-        text: "A relação entre as competências exigidas pela norma, especialmente seu capítulo 8, e os requisitos chilenos.",
+        text: "Estudar a relação entre as competências exigidas pela norma, especialmente seu capítulo 8, e os requisitos chilenos.",
       },
-      { name: "Cadeia de custódia e peritos privados", text: "Diferenças e exigências aplicáveis a peritos privados e do sistema público." },
+      { name: "Cadeia de custódia e peritos privados", text: "Analisar diferenças e exigências aplicáveis a peritos privados e do sistema público." },
       {
         // REVISAR: "nóminas de las Cortes de Apelaciones".
         name: "Peritos de incêndio e listas das Cortes de Apelações",
-        text: "Os requisitos de inclusão e a conveniência de exigir competências específicas em investigação de incêndios.",
+        text: "Examinar os requisitos de inclusão e a conveniência de exigir competências específicas em investigação de incêndios.",
       },
       {
         // REVISAR: "confrontación de peritos" y "metapericia".
         name: "Confronto de peritos em juízo",
-        text: "A natureza da metaperícia: revisão crítica de uma perícia existente ou elaboração de um novo laudo pericial.",
+        text: "Estudar a natureza da metaperícia: revisão crítica de uma perícia existente ou elaboração de um novo laudo pericial.",
       },
     ],
   },
@@ -393,7 +393,7 @@ const pt: Texts = {
       {
         title: "Investigar pensando em quem vai ler",
         paragraphs: [
-          "Investigar um incêndio é um processo científico e técnico voltado a determinar sua origem e sua causa. Suas conclusões podem ter **efeitos jurídicos e, eventualmente, judiciais**. Por isso o investigador deve documentar, explicar e fundamentar seu trabalho com clareza para quem não tem seus conhecimentos.",
+          "Investigar um incêndio ou uma explosão é um processo científico e técnico voltado a determinar sua origem e sua causa. Suas conclusões podem ter **efeitos jurídicos e, eventualmente, judiciais**. Por isso o investigador deve documentar, explicar e fundamentar seu trabalho com clareza para quem não tem seus conhecimentos.",
           "Três problemas distintos podem afetar a valoração que um tribunal faz de uma perícia:",
         ],
         list: [
@@ -413,7 +413,7 @@ const pt: Texts = {
       {
         title: "Dois vieses que convém reconhecer",
         paragraphs: [
-          "Um viés cognitivo é um desvio sistemático ao processar informações, julgar ou decidir. Dois importam especialmente e podem coexistir: a expectativa leva a uma hipótese prematura e a confirmação a reforça durante a investigação.",
+          "Um viés cognitivo é um desvio sistemático ao processar informações, julgar ou decidir. Dois deles podem coexistir: a expectativa pode levar a uma hipótese prematura e a confirmação pode reforçá-la durante a investigação.",
         ],
         list: [
           {
@@ -430,11 +430,11 @@ const pt: Texts = {
       },
       {
         title: "O laudo no cenário jurídico",
-        paragraphs: ["O trabalho do investigador pode adquirir relevância jurídica, dentro ou fora de um processo. Estes conceitos do direito chileno ajudam a entender como ele é examinado:"],
+        paragraphs: ["O trabalho do investigador pode adquirir relevância jurídica, dentro ou fora de um processo. Estes conceitos ajudam a entender como ele é examinado:"],
         list: [
           { term: "Prova", text: "A atividade que aporta e examina informações no processo, para estabelecer os fatos relevantes." },
           { term: "Meio de prova", text: "O elemento incorporado ao processo que serve de fundamento para ter, ou não, os fatos por comprovados." },
-          { term: "Prova pericial", text: "O meio que aporta conhecimentos especializados de uma ciência, arte, técnica ou ofício, por intermédio de um especialista." },
+          { term: "Prova pericial", text: "O meio que aporta conhecimentos especializados de uma ciência, arte, técnica ou ofício, por intermédio de um especialista. No modelo penal acusatório, produz-se, em regra, com o depoimento do perito em juízo." },
           { term: "Valoração", text: "O raciocínio com que o tribunal determina a força probatória dos meios, individualmente e em conjunto." },
           {
             // REVISAR: "sana crítica" se mantiene en español con su equivalente más cercano.
@@ -449,7 +449,7 @@ const pt: Texts = {
         list: [
           {
             term: "Lógica",
-            text: "«Havia um equipamento elétrico por perto; portanto, o incêndio foi elétrico». A presença do equipamento não explica, por si só, como começou. É preciso identificar a fonte de ignição, o primeiro material combustível e o mecanismo de ignição.",
+            text: "“Havia um equipamento elétrico por perto; portanto, o incêndio foi elétrico”. A presença do equipamento não explica, por si só, como começou. É preciso identificar a fonte de ignição, o primeiro material combustível e o mecanismo de ignição.",
           },
           {
             term: "Máximas da experiência",
@@ -465,17 +465,17 @@ const pt: Texts = {
       {
         title: "Daubert e a sana crítica",
         paragraphs: [
-          "Nos Estados Unidos, o padrão Daubert (1993) controla a **admissibilidade** da prova científica: se a hipótese pode ser testada, a revisão por pares, a taxa de erro e a aceitação na comunidade científica. No Chile, a sana crítica rege a **valoração** judicial da prova.",
-          "Daubert não é vinculante no Chile e seu controle não equivale a essa valoração. Mas há um ponto de encontro: uma conclusão pericial requer dados, um método confiável e uma justificativa que possa ser examinada.",
+          "Nos Estados Unidos, Daubert (1993) controla a **admissibilidade e a confiabilidade** da prova científica, com critérios orientadores: a possibilidade de testar a hipótese, a revisão por pares e publicação, a taxa de erro e os padrões aplicáveis, e a aceitação na comunidade científica. No Chile, o artigo 297 do Código de Processo Penal dispõe a **valoração** da prova conforme a sana crítica.",
+          "Daubert pertence ao common law dos Estados Unidos, não é vinculante no Chile e seu controle de admissibilidade não equivale a essa valoração. Mas há um ponto de encontro: uma conclusão pericial requer dados, um método confiável e uma justificativa que possa ser examinada.",
         ],
         closing: "Uma boa perícia distingue o observado, a regra utilizada e a conclusão, e informa seus limites e as hipóteses alternativas.",
       },
     ],
-    quote: "A pergunta não deveria ser «que evidência confirma minha hipótese?», mas «que evidência poderia demonstrar que estou errado?».",
+    quote: "A pergunta fundamental do investigador não deveria ser “que evidência confirma minha hipótese?”, mas “que evidência poderia demonstrar que estou errado?”.",
     sourcesTitle: "Fontes citadas na palestra",
     sources: [
       { text: "NFPA 921, Guia para investigação de incêndios e explosões, edição 2024 (4.3.9 e 4.3.10)." },
-      { text: "Código Processual Penal do Chile, art. 297; Código de Procedimento Civil do Chile, art. 425." },
+      { text: "Código de Processo Penal do Chile, art. 297; Código de Processo Civil do Chile, art. 425." },
       {
         text: "Vera Sánchez, J. S. (2022). Valoración probatoria: exigencias legales, jurisprudenciales y doctrinales. Academia Judicial de Chile.",
         href: VERA_URL,

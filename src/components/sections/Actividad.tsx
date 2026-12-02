@@ -33,9 +33,9 @@ export function Actividad() {
             </Reveal>
           </div>
           {/* La foto de relator manda; la de la sala la acompaña, más baja. */}
-          <div className="grid grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)] items-end gap-3 sm:gap-4 lg:gap-5">
+          <div className="grid grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] items-end gap-3 sm:gap-4 lg:gap-5">
             <PhotoBand {...photos.relator} position="50% 30%" className="aspect-[4/5]" />
-            <PhotoBand {...photos.codding} position="50% 25%" className="aspect-[3/4]" />
+            <PhotoBand {...photos.codding} position="50% 25%" className="aspect-[3/2]" />
           </div>
         </div>
 
@@ -45,7 +45,7 @@ export function Actividad() {
           <ul className="mt-7 grid gap-3 sm:grid-cols-2 sm:gap-4">
             {home.topics.map((topic, i) => (
               <Reveal as="li" key={topic.name} delay={i * 0.06} className="rounded-[1.25rem] bg-hueso/[0.045] p-6 sm:p-7">
-                <p className="text-[1.1rem] leading-snug font-semibold text-hueso [text-wrap:balance]">{topic.name}</p>
+                <h4 className="text-[1.1rem] leading-snug font-semibold text-hueso [text-wrap:balance]">{topic.name}</h4>
                 <p className="mt-2.5 text-[0.98rem] leading-relaxed text-gris">{topic.text}</p>
               </Reveal>
             ))}
