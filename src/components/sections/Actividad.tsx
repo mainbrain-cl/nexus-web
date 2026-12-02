@@ -28,7 +28,7 @@ export function Actividad() {
               <p className="mt-5 max-w-[26rem] text-[1.2rem] leading-snug text-hueso/90 [text-wrap:balance]">{home.talk}</p>
               <ul className="mt-6 grid gap-3">
                 {home.facts.map((fact, i) => (
-                  <li key={fact} className="flex items-center gap-3 text-[1rem] font-medium text-hueso">
+                  <li key={fact} className="flex items-center gap-3 text-[1rem] leading-snug font-medium text-hueso lg:max-w-[26rem]">
                     <Icon name={FACT_ICONS[i]} mode="static" badge className="size-10" />
                     {fact}
                   </li>
@@ -49,7 +49,7 @@ export function Actividad() {
 
         <div className="mt-[clamp(3rem,6vw,5rem)]">
           <h3 className="text-[1.35rem] font-semibold text-hueso">{home.topicsTitle}</h3>
-          <ul className="mt-6 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
+          <ul className="mt-6 grid grid-cols-2 gap-3 max-[379px]:grid-cols-1 sm:gap-4 lg:grid-cols-4">
             {home.topics.map((topic, i) => (
               <Reveal as="li" key={topic.name} delay={i * 0.06} className="rounded-[1.25rem] bg-hueso/[0.045] p-5 sm:p-7">
                 <Icon name={TOPIC_ICONS[i]} mode="static" badge className="size-14" />

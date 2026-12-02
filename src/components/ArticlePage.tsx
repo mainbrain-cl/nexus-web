@@ -131,18 +131,6 @@ export function ArticlePage({ locale }: { locale: Locale }) {
               </blockquote>
 
               <section className="mt-12">
-                <h2 className="text-[1.55rem] leading-snug font-semibold text-hueso sm:text-[1.75rem]">{activityHome.topicsTitle}</h2>
-                <dl className="mt-5 grid gap-5">
-                  {activityHome.topics.map((topic) => (
-                    <div key={topic.name}>
-                      <dt className="text-[1.05rem] font-semibold text-oro-claro">{topic.name}</dt>
-                      <dd className="mt-1 text-[1.05rem] leading-[1.7] text-hueso/85">{topic.text}</dd>
-                    </div>
-                  ))}
-                </dl>
-              </section>
-
-              <section className="mt-12">
                 <h2 className="text-[1.1rem] font-semibold text-hueso">{article.sourcesTitle}</h2>
                 <ul className="mt-4 grid gap-3 text-[0.95rem] leading-relaxed text-gris">
                   {article.sources.map((s) => (
@@ -157,6 +145,19 @@ export function ArticlePage({ locale }: { locale: Locale }) {
                     </li>
                   ))}
                 </ul>
+              </section>
+
+              <section className="mt-16">
+                <h2 className="text-[1.55rem] leading-snug font-semibold text-hueso sm:text-[1.75rem]">{activityHome.topicsTitle}</h2>
+                <p className="mt-4 text-[1.08rem] leading-[1.75] text-hueso/85">{activityHome.topicsText}</p>
+                <dl className="mt-5 grid gap-5">
+                  {activityHome.topics.map((topic) => (
+                    <div key={topic.name}>
+                      <dt className="text-[1.05rem] font-semibold text-oro-claro">{topic.name}</dt>
+                      <dd className="mt-1 text-[1.05rem] leading-[1.7] text-hueso/85">{topic.text}</dd>
+                    </div>
+                  ))}
+                </dl>
               </section>
             </div>
 

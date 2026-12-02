@@ -41,6 +41,8 @@ type Texts = {
     facts: Tuple<string, 2>;
     cta: string;
     topicsTitle: string;
+    /** Solo en el artículo. */
+    topicsText: string;
     /** `short` y `detail` van en la tarjeta de la portada, con las palabras de Domingo; `name` y `text`, completos, en el artículo. */
     topics: Tuple<{ short: string; detail: string; name: string; text: string }, 4>;
   };
@@ -67,9 +69,10 @@ const es: Texts = {
   home: {
     title: ["De la investigación", "al tribunal"],
     talk: "El desafío jurídico del informe pericial de incendios",
-    facts: ["5as Conferencias IAAI Chile", "Villa Alemana, noviembre de 2026"],
+    facts: ["Domingo, relator en las 5as Conferencias IAAI", "Villa Alemana, noviembre de 2026"],
     cta: "Leer el resumen",
     topicsTitle: "Temas en preparación",
+    topicsText: "Lo que Domingo está estudiando, en el cruce entre lo técnico y lo jurídico.",
     topics: [
       {
         short: "NFPA 1033", detail: "Calificación del perito en Chile", name: "NFPA 1033 y calificación del perito en Chile",
@@ -206,9 +209,10 @@ const en: Texts = {
   home: {
     title: ["From investigation", "to the courtroom"],
     talk: "The legal challenge of the fire expert report",
-    facts: ["5th IAAI Chile Conferences", "Villa Alemana, November 2026"],
+    facts: ["Domingo, speaker at the 5th IAAI Conferences", "Villa Alemana, November 2026"],
     cta: "Read the summary",
     topicsTitle: "Topics in preparation",
+    topicsText: "What Domingo is studying, where the technical meets the legal.",
     topics: [
       {
         short: "NFPA 1033", detail: "Expert qualification in Chile", name: "NFPA 1033 and expert qualification in Chile",
@@ -217,12 +221,12 @@ const en: Texts = {
       { short: "Chain of custody", detail: "Private experts", name: "Chain of custody and private experts", text: "Analyzing the differences and requirements that apply to private experts and those in the public system." },
       {
         // REVISAR: "nóminas de las Cortes de Apelaciones" como "Courts of Appeals expert rosters".
-        short: "Courts of Appeals", detail: "Fire experts and rosters", name: "Fire experts and the Courts of Appeals rosters",
+        short: "Courts of Appeals", detail: "Fire expert rosters", name: "Fire experts and the Courts of Appeals rosters",
         text: "Examining the requirements for inclusion and whether it is advisable to require specific fire investigation competencies.",
       },
       {
         // REVISAR: "confrontación de peritos" y "metapericia".
-        short: "Confrontation at trial", detail: "Experts and metapericia", name: "Confrontation of experts at trial",
+        short: "Confrontation at trial", detail: "Expert review of expert work", name: "Confrontation of experts at trial",
         text: "Studying the nature of the expert review of expert work (metapericia): a critical review of existing expert work, or a new expert report.",
       },
     ],
@@ -348,9 +352,10 @@ const pt: Texts = {
   home: {
     title: ["Da investigação", "ao tribunal"],
     talk: "O desafio jurídico do laudo pericial de incêndios",
-    facts: ["5as Conferências IAAI Chile", "Villa Alemana, novembro de 2026"],
+    facts: ["Domingo, palestrante nas 5as Conferências IAAI", "Villa Alemana, novembro de 2026"],
     cta: "Ler o resumo",
     topicsTitle: "Temas em preparação",
+    topicsText: "O que Domingo está estudando, no encontro entre o técnico e o jurídico.",
     topics: [
       {
         short: "NFPA 1033", detail: "Qualificação do perito no Chile", name: "NFPA 1033 e qualificação do perito no Chile",
