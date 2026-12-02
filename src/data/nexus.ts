@@ -57,19 +57,20 @@ const siteBase = {
 // "Revisión independiente de su informe pericial" la pidió Domingo el 12-11: es para quien escribe un informe.
 // La Auditoría, en cambio, es para quien recibe uno.
 export const serviceIds = [
+  "investigacion",
   "auditoria",
   "controvertidas",
   "revision",
   "litigacion",
   "prejudicial",
-  "investigacion",
   "formacion",
 ] as const;
 export type ServiceCardId = (typeof serviceIds)[number];
 
-// Las tres líneas de servicio (Aaron, 12-11), en el orden de la página. Cada servicio va en una sola, y los de
-// una misma línea quedan seguidos en `serviceIds`.
-export const serviceGroupIds = ["evaluar", "fortalecer", "investigar"] as const;
+// Las líneas de servicio, en el orden de la página. Cada servicio va en una sola, y los de una misma línea quedan
+// seguidos en `serviceIds`. Investigar y evaluar van primero y al mismo nivel (Domingo, 25-11); por eso formar, que
+// antes compartía línea con investigar, tiene la suya.
+export const serviceGroupIds = ["investigar", "evaluar", "fortalecer", "formar"] as const;
 export type ServiceGroupId = (typeof serviceGroupIds)[number];
 const serviceGroup: Record<ServiceCardId, ServiceGroupId> = {
   auditoria: "evaluar",
@@ -78,7 +79,7 @@ const serviceGroup: Record<ServiceCardId, ServiceGroupId> = {
   litigacion: "fortalecer",
   prejudicial: "fortalecer",
   investigacion: "investigar",
-  formacion: "investigar",
+  formacion: "formar",
 };
 
 const standardCodes = ["NFPA 921", "NFPA 1033"] as const;
@@ -91,7 +92,7 @@ const sealLogos = ["/logos/iaai.webp", "/logos/iaai-capitulo-82.webp", "/logos/i
 
 // Trayectoria: la lista de Domingo (12-11), ordenada por año. `since` agrega el rótulo "Desde" sobre el año en
 // lo que sigue vigente; `logo` ocupa el lugar del año cuando Domingo no lo indicó.
-const ledgerMeta: Tuple<{ year: string; since?: boolean; logo?: string }, 8> = [
+const ledgerMeta: Tuple<{ year: string; since?: boolean; logo?: string }, 9> = [
   { year: "1997" },
   { year: "2011" },
   { year: "2012", since: true },
@@ -99,6 +100,7 @@ const ledgerMeta: Tuple<{ year: string; since?: boolean; logo?: string }, 8> = [
   { year: "2023" },
   { year: "2023" },
   { year: "2024", since: true },
+  { year: "2026" },
   { year: "", logo: "/logos/iaai-fit.webp" },
 ];
 
@@ -124,9 +126,9 @@ type PhotoId = keyof typeof photoFiles;
 
 // Secciones con enlace en la barra y el pie, en el orden de la página. La barra no lleva Contacto: lo cubre el
 // botón "Solicitar asesoría" (revisión general, 12-11); el pie sí.
-const navHrefs = { servicios: "#servicios", perfil: "#perfil", metodo: "#metodo", contacto: "#contacto" } as const;
+const navHrefs = { servicios: "#servicios", perfil: "#perfil", metodo: "#metodo", actividad: "#actividad", contacto: "#contacto" } as const;
 type NavKey = keyof typeof navHrefs;
-const barNavKeys: NavKey[] = ["servicios", "perfil", "metodo"];
+const barNavKeys: NavKey[] = ["servicios", "perfil", "metodo", "actividad"];
 
 /**
  * Enlace a Servicios con una línea ya elegida, por ejemplo `#servicios?grupo=fortalecer`: la sección abre el
@@ -172,14 +174,16 @@ export type Texts = {
     mainNav: string;
     openMenu: string;
     closeMenu: string;
-    /** Lista del submenú de Servicios (las tres líneas). */
+    /** Lista del submenú de Servicios (las líneas). */
     servicesMenu: string;
     footerNav: string;
     footerContact: string;
     backHome: string;
   };
   hero: {
-    titleLines: Tuple<string, 2>;
+    /** Las dos líneas de trabajo en el mismo título (Domingo, 25-11). Tres tramos: en celular van en tres líneas;
+     *  desde 640 px, los dos primeros comparten la primera. */
+    titleLines: Tuple<string, 3>;
     /** Dos frases: en escritorio van en una línea, separadas por un punto medio que pone el componente; en celular, una por línea. */
     roleLines: Tuple<string, 2>;
     /** Etiqueta rotativa junto al nombre: solo datos de la trayectoria, nada inventado. */
@@ -236,7 +240,7 @@ export type Texts = {
     /** Rótulo sobre el año en lo que sigue vigente. */
     since: string;
     /** En el orden de los años de `ledgerMeta`. */
-    ledger: Tuple<{ name: string; by?: string }, 8>;
+    ledger: Tuple<{ name: string; by?: string }, 9>;
   };
   closing: {
     title: Tuple<string, 2>;
@@ -264,7 +268,7 @@ export type Texts = {
 
 const es: Texts = {
   site: {
-    title: "NEXUS | Evaluación pericial independiente en incendios",
+    title: "Investigación y auditoría forense de incendios | NEXUS Chile",
     // Hasta 155 caracteres: Google corta la descripción más allá de eso.
     description:
       "Investigación de incendios y evaluación independiente de informes periciales. Domingo Soto Gamé, abogado e investigador IAAI-FIT. Chile y el extranjero.",
@@ -272,7 +276,7 @@ const es: Texts = {
   },
   whatsappText: "Hola Domingo, quiero solicitar una asesoría con NEXUS.",
   // "Trayectoria" en vez de "Quién soy" (revisión general, 12-11).
-  nav: { links: { servicios: "Servicios", perfil: "Trayectoria", metodo: "Método", contacto: "Contacto" }, cta: "Solicitar asesoría" },
+  nav: { links: { servicios: "Servicios", perfil: "Trayectoria", metodo: "Método", actividad: "Actividad", contacto: "Contacto" }, cta: "Solicitar asesoría" },
   languageLabel: "Idioma",
   a11y: {
     skipLink: "Saltar al contenido",
@@ -285,7 +289,7 @@ const es: Texts = {
     backHome: "volver al inicio",
   },
   hero: {
-    titleLines: ["Auditoría forense", "de incendios"],
+    titleLines: ["Investigación", "y auditoría", "forense de incendios"],
     roleLines: ["Asesoría experta en investigación de incendios", "Evaluación pericial independiente"],
     tags: ["Abogado desde 1997", "IAAI-FIT", "Método NFPA 921", "Investigador de incendios desde 2012"],
     primaryCta: "Solicitar asesoría",
@@ -314,9 +318,9 @@ const es: Texts = {
   },
   servicesIntro: {
     title: ["¿Qué necesita", "resolver?"],
-    text: "Evaluar un informe, fortalecer el suyo o investigar un incendio. Elija la situación más parecida a la suya.",
+    text: "Investigar un incendio, evaluar un informe o fortalecer el suyo. Elija la situación más parecida a la suya.",
     includesTitle: "Qué incluye",
-    groups: { evaluar: "Evaluar un informe", fortalecer: "Fortalecer su informe o su caso", investigar: "Investigar y formar" },
+    groups: { investigar: "Investigar un incendio", evaluar: "Evaluar un informe", fortalecer: "Fortalecer su informe o su caso", formar: "Formar equipos" },
   },
   services: {
     auditoria: {
@@ -442,6 +446,7 @@ const es: Texts = {
       },
       { name: "Miembro de Cap 82 Chile IAAI", by: "International Association of Arson Investigators" },
       { name: "Miembro IAAI", by: "International Association of Arson Investigators" },
+      { name: "Relator, 5as Conferencias de Investigación de Incendios", by: "IAAI Capítulo 82 Chile, Villa Alemana" },
       { name: "Fire Investigator Technician (IAAI-FIT) – Técnico en Investigación de Incendios" },
     ],
   },
@@ -478,7 +483,7 @@ const es: Texts = {
     text: "Puede que el enlace esté mal escrito o que la página se haya movido.",
     back: "Volver al inicio",
   },
-  ogAlt: "NEXUS: Auditoría forense de incendios. Domingo Soto Gamé",
+  ogAlt: "NEXUS: Investigación y auditoría forense de incendios. Domingo Soto Gamé",
 };
 
 // ---------- English ----------
@@ -489,13 +494,13 @@ const en: Texts = {
   site: {
     // REVISAR: "Evaluación pericial" va como "expert review", el término usual en EE. UU. para la evaluación del
     // trabajo de un perito.
-    title: "NEXUS | Independent expert review in fire cases",
+    title: "Fire investigation and forensic audit | NEXUS Chile",
     description:
       "Fire investigation and independent evaluation of expert reports. Domingo Soto Gamé, attorney (Chile) and fire investigator, IAAI-FIT. Chile and abroad.",
     tagline: "Scientific method. Legal value.",
   },
   whatsappText: "Hello Domingo, I would like to request a consultation with NEXUS.",
-  nav: { links: { servicios: "Services", perfil: "Background", metodo: "Method", contacto: "Contact" }, cta: "Request a consultation" },
+  nav: { links: { servicios: "Services", perfil: "Background", metodo: "Method", actividad: "Activity", contacto: "Contact" }, cta: "Request a consultation" },
   languageLabel: "Language",
   a11y: {
     skipLink: "Skip to content",
@@ -508,7 +513,7 @@ const en: Texts = {
     backHome: "back to top",
   },
   hero: {
-    titleLines: ["Forensic fire", "audit"],
+    titleLines: ["Fire", "investigation", "and forensic audit"],
     roleLines: ["Specialist advice on fire investigation", "Independent expert evaluation"],
     tags: ["Chilean attorney since 1997", "IAAI-FIT", "NFPA 921 method", "Fire investigator since 2012"],
     primaryCta: "Request a consultation",
@@ -534,9 +539,9 @@ const en: Texts = {
   },
   servicesIntro: {
     title: ["What do you", "need to resolve?"],
-    text: "Assess a report, strengthen your own, or investigate a fire. Choose the situation closest to yours.",
+    text: "Investigate a fire, assess a report, or strengthen your own. Choose the situation closest to yours.",
     includesTitle: "What it includes",
-    groups: { evaluar: "Assess a report", fortalecer: "Strengthen your report or your case", investigar: "Investigate and train" },
+    groups: { investigar: "Investigate a fire", evaluar: "Assess a report", fortalecer: "Strengthen your report or your case", formar: "Train teams" },
   },
   services: {
     auditoria: {
@@ -668,6 +673,7 @@ const en: Texts = {
       },
       { name: "Member, IAAI Chapter 82 Chile", by: "International Association of Arson Investigators" },
       { name: "IAAI Member", by: "International Association of Arson Investigators" },
+      { name: "Speaker, 5th Fire Investigation Conferences", by: "IAAI Chapter 82 Chile, Villa Alemana" },
       { name: "Fire Investigator Technician (IAAI-FIT)" },
     ],
   },
@@ -704,7 +710,7 @@ const en: Texts = {
     text: "The link may be mistyped, or the page may have moved.",
     back: "Back to home",
   },
-  ogAlt: "NEXUS: Forensic fire audit. Domingo Soto Gamé",
+  ogAlt: "NEXUS: Fire investigation and forensic audit. Domingo Soto Gamé",
 };
 
 // ---------- Português (Brasil) ----------
@@ -713,13 +719,13 @@ const en: Texts = {
 
 const pt: Texts = {
   site: {
-    title: "NEXUS | Avaliação pericial independente em incêndios",
+    title: "Investigação e auditoria forense de incêndios | NEXUS Chile",
     description:
       "Investigação de incêndios e avaliação independente de laudos periciais. Domingo Soto Gamé, advogado (Chile) e investigador IAAI-FIT. Chile e exterior.",
     tagline: "Método científico. Utilidade jurídica.",
   },
   whatsappText: "Olá, Domingo. Gostaria de solicitar uma assessoria da NEXUS.",
-  nav: { links: { servicios: "Serviços", perfil: "Trajetória", metodo: "Método", contacto: "Contato" }, cta: "Solicitar assessoria" },
+  nav: { links: { servicios: "Serviços", perfil: "Trajetória", metodo: "Método", actividad: "Atividade", contacto: "Contato" }, cta: "Solicitar assessoria" },
   languageLabel: "Idioma",
   a11y: {
     skipLink: "Pular para o conteúdo",
@@ -732,7 +738,7 @@ const pt: Texts = {
     backHome: "voltar ao início",
   },
   hero: {
-    titleLines: ["Auditoria forense", "de incêndios"],
+    titleLines: ["Investigação", "e auditoria", "forense de incêndios"],
     roleLines: ["Assessoria técnica em investigação de incêndios", "Avaliação pericial independente"],
     tags: ["Advogado no Chile desde 1997", "IAAI-FIT", "Método NFPA 921", "Investigador de incêndios desde 2012"],
     primaryCta: "Solicitar assessoria",
@@ -759,9 +765,9 @@ const pt: Texts = {
   },
   servicesIntro: {
     title: ["O que você", "precisa resolver?"],
-    text: "Avaliar um laudo, fortalecer o seu ou investigar um incêndio. Escolha a situação mais parecida com a sua.",
+    text: "Investigar um incêndio, avaliar um laudo ou fortalecer o seu. Escolha a situação mais parecida com a sua.",
     includesTitle: "O que inclui",
-    groups: { evaluar: "Avaliar um laudo", fortalecer: "Fortalecer seu laudo ou seu caso", investigar: "Investigar e capacitar" },
+    groups: { investigar: "Investigar um incêndio", evaluar: "Avaliar um laudo", fortalecer: "Fortalecer seu laudo ou seu caso", formar: "Capacitar equipes" },
   },
   services: {
     auditoria: {
@@ -885,6 +891,7 @@ const pt: Texts = {
       },
       { name: "Membro do Capítulo 82 Chile da IAAI", by: "International Association of Arson Investigators" },
       { name: "Membro da IAAI", by: "International Association of Arson Investigators" },
+      { name: "Palestrante, 5as Conferências de Investigação de Incêndios", by: "IAAI Capítulo 82 Chile, Villa Alemana" },
       { name: "Fire Investigator Technician (IAAI-FIT) – Técnico em Investigação de Incêndios" },
     ],
   },
@@ -921,7 +928,7 @@ const pt: Texts = {
     text: "O link pode estar digitado errado ou a página pode ter mudado de endereço.",
     back: "Voltar ao início",
   },
-  ogAlt: "NEXUS: Auditoria forense de incêndios. Domingo Soto Gamé",
+  ogAlt: "NEXUS: Investigação e auditoria forense de incêndios. Domingo Soto Gamé",
 };
 
 export const texts: Record<Locale, Texts> = { es, en, pt };
@@ -939,7 +946,7 @@ function build(locale: Locale) {
     links: { ...links, asesoria: whatsapp(t.whatsappText) },
     navLinks: barNavKeys.map((k) => ({ key: k, href: navHrefs[k], label: t.nav.links[k] })),
     footerLinks: (Object.keys(navHrefs) as NavKey[]).map((k) => ({ key: k, href: navHrefs[k], label: t.nav.links[k] })),
-    /** Las tres líneas de servicio con sus servicios, para el submenú de la barra. */
+    /** Las líneas de servicio con sus servicios, para el submenú de la barra. */
     serviceGroups: serviceGroupIds.map((id) => ({
       id,
       href: serviceGroupHref(id),
@@ -978,7 +985,7 @@ function build(locale: Locale) {
     ) as Record<PhotoId, (typeof photoFiles)[PhotoId] & { alt: string }>,
     footer: t.footer,
     notFound: t.notFound,
-    og: { image: `/og/${locale}-3.jpg`, width: 1200, height: 630, alt: t.ogAlt },
+    og: { image: `/og/${locale}-4.jpg`, width: 1200, height: 630, alt: t.ogAlt },
   };
 }
 

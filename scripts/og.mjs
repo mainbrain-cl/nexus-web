@@ -216,7 +216,8 @@ for (const locale of locales) {
       }
     },
     {
-      titleLines: c.hero.titleLines,
+      // Dos líneas, como la portada en escritorio: los dos primeros tramos van juntos.
+      titleLines: [`${c.hero.titleLines[0]} ${c.hero.titleLines[1]}`, c.hero.titleLines[2]],
       roleLines: c.hero.roleLines,
       firstName: c.hero.firstName,
       lastName: c.hero.lastName,

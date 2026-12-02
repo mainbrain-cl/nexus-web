@@ -26,7 +26,16 @@ function currentHash() {
  * `bar`: píldora de vidrio con las tres banderas, para la barra superior.
  * `menu`: tarjeta con bandera y nombre, para el menú móvil.
  */
-export function LanguageSwitcher({ variant, className = "" }: { variant: "bar" | "menu"; className?: string }) {
+export function LanguageSwitcher({
+  variant,
+  className = "",
+  page = "",
+}: {
+  variant: "bar" | "menu";
+  className?: string;
+  /** Ruta de la página sin prefijo de idioma, si no es la portada: el cambio de idioma lleva a la misma página. */
+  page?: string;
+}) {
   const locale = useLocale();
   const { languageLabel } = useContent();
   const bar = variant === "bar";
@@ -43,10 +52,11 @@ export function LanguageSwitcher({ variant, className = "" }: { variant: "bar" |
       {locales.map((l) => {
         const info = localeInfo[l];
         const active = l === locale;
+        const href = info.path + page;
         return (
           <li key={l}>
             <a
-              href={info.path}
+              href={href}
               hrefLang={info.htmlLang}
               lang={info.htmlLang}
               title={bar ? info.name : undefined}
@@ -56,7 +66,7 @@ export function LanguageSwitcher({ variant, className = "" }: { variant: "bar" |
                   e.preventDefault();
                   return;
                 }
-                e.currentTarget.href = info.path + currentHash();
+                e.currentTarget.href = href + currentHash();
               }}
               className={`group relative transition-colors duration-300 ${
                 bar

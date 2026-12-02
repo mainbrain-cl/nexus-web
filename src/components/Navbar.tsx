@@ -35,7 +35,7 @@ function Caret({ open }: { open: boolean }) {
 }
 
 /**
- * "Servicios" en la barra de escritorio: botón de divulgación con las tres líneas de servicio.
+ * "Servicios" en la barra de escritorio: botón de divulgación con las líneas de servicio.
  * Se abre al pasar el mouse (y se cierra al salir) o con clic y teclado (y entonces queda abierto hasta cerrarlo).
  * Escape o un clic fuera lo cierran; las flechas recorren las líneas; Tab sale y lo cierra.
  */
@@ -300,7 +300,8 @@ export function Navbar() {
                   onHover={() => setHovered(l.href)}
                 />
               ) : (
-                <li key={l.href} className="relative">
+                // Entre 1024 y 1279 px no caben cuatro enlaces: Actividad queda en el pie y en el menú de celular.
+                <li key={l.href} className={`relative ${l.key === "actividad" ? "max-xl:hidden" : ""}`}>
                   <a
                     href={l.href}
                     onMouseEnter={() => setHovered(l.href)}
@@ -384,7 +385,7 @@ export function Navbar() {
                     {l.label}
                   </a>
                   {l.key === "servicios" && (
-                    // Las tres líneas de servicio, bajo "Servicios": cada una abre su primer servicio.
+                    // Las líneas de servicio, bajo "Servicios": cada una abre su primer servicio.
                     <ul aria-label={a11y.servicesMenu} className="mt-1 mb-3 ml-1 flex flex-col border-l border-oro/30 pl-4">
                       {serviceGroups.map((g) => (
                         <li key={g.id}>

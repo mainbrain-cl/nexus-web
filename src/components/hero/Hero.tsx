@@ -21,7 +21,8 @@ import { SmokeGL } from "./SmokeGL";
 // El paso entre letras bajó de 0,04 a 0,032 s con el título nuevo (20-11): la línea más larga tiene 17 letras
 // y así termina de encenderse a la misma hora que la anterior.
 const CHAR_STEP = 0.032; // s entre letra y letra al encenderse
-const LINE_START = [0.15, 0.38];
+// Tres tramos desde el 25-11: los dos primeros se encienden casi juntos, porque en escritorio comparten línea.
+const LINE_START = [0.15, 0.3, 0.42];
 
 type Vars = CSSProperties & Record<`--${string}`, string>;
 
@@ -196,7 +197,10 @@ export function Hero() {
   const card = useTextLayer(fine, mx, my, px, py, scrollY, 22 * k, -0.06 * k);
 
   // Largo de la línea más larga del título: con él, el CSS calcula el tamaño para que quepa en cada idioma.
-  const titleChars = Math.max(...hero.titleLines.map((line) => Array.from(line).length));
+  // En celular son tres líneas; desde 640 px, dos (los dos primeros tramos van juntos, con un espacio).
+  const len = hero.titleLines.map((line) => Array.from(line).length);
+  const titleChars = Math.max(...len);
+  const titleCharsWide = Math.max(len[0] + 1 + len[1], len[2]);
 
   const titleOpacity = useTransform(scrollY, [0, 520], [1, reduce ? 1 : 0.15]);
   const contentOpacity = useTransform(scrollY, [0, 360], [1, reduce ? 1 : 0]);
@@ -348,10 +352,10 @@ export function Hero() {
           <h1
             id="hero-title"
             className="nx-hero-titulo font-display text-center leading-[0.86] uppercase italic [font-kerning:none]"
-            style={{ opacity: 0.9, "--nx-letras": String(titleChars) } as Vars}
+            style={{ opacity: 0.9, "--nx-letras-3": String(titleChars), "--nx-letras-2": String(titleCharsWide) } as Vars}
           >
             <span className="sr-only">{hero.titleLines.join(" ")}</span>
-            <span aria-hidden="true" className="block">
+            <span aria-hidden="true" className="nx-hero-lineas">
               {hero.titleLines.map((line, i) => (
                 <TitleLine key={line} text={line} start={LINE_START[i]} />
               ))}

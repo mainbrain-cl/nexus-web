@@ -6,7 +6,8 @@ import { Container } from "@/components/ui/primitives";
 const linkClass =
   "inline-flex min-h-11 items-center text-[1rem] text-gris transition-colors duration-300 hover:text-hueso focus-visible:text-hueso";
 
-export function Footer({ locale }: { locale: Locale }) {
+/** `home`: ruta de la portada, para las páginas que no son la portada (sus secciones no están en la misma página). */
+export function Footer({ locale, home = "" }: { locale: Locale; home?: string }) {
   const { a11y, closing, footer, footerLinks, links, site } = content[locale];
   // El sitio es un export estático: el año queda fijado al compilar, que es cuando se publica.
   const year = new Date().getFullYear();
@@ -19,7 +20,7 @@ export function Footer({ locale }: { locale: Locale }) {
       <Container className="pt-[clamp(3.5rem,7vw,5.5rem)] pb-10">
         <div className="grid gap-12 md:grid-cols-[minmax(0,1.4fr)_minmax(0,0.8fr)_minmax(0,1fr)] md:gap-10 lg:gap-16">
           <div>
-            <a href="#inicio" className="inline-flex min-h-11 items-center" aria-label={`${site.name}, ${a11y.backHome}`}>
+            <a href={`${home}#inicio`} className="inline-flex min-h-11 items-center" aria-label={`${site.name}, ${a11y.backHome}`}>
               <Logo className="text-[2rem]" />
             </a>
             <p className="mt-5 max-w-[34ch] text-[1.05rem] leading-relaxed text-hueso/90">{site.tagline}</p>
@@ -30,7 +31,7 @@ export function Footer({ locale }: { locale: Locale }) {
             <ul className="grid grid-cols-2 gap-x-6 md:flex md:flex-col">
               {footerLinks.map((l) => (
                 <li key={l.href}>
-                  <a href={l.href} className={linkClass}>
+                  <a href={`${home}${l.href}`} className={linkClass}>
                     {l.label}
                   </a>
                 </li>
