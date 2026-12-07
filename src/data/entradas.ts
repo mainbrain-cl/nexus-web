@@ -1,8 +1,8 @@
 // Entradas de Actividad: el blog de NEXUS (exposiciones y artículos de Domingo).
 //
 // Un artículo escrito se suma en `articulos.ts` y no hay que tocar nada más: su página (components/PostPage.tsx),
-// su ficha y el sitemap salen de ahí. La portada muestra las tres entradas más recientes y `/actividad/` las
-// muestra todas, ordenadas por fecha.
+// su ficha y el sitemap salen de ahí. La página `/actividad/` (aparte de la portada) muestra todas las entradas,
+// ordenadas por fecha.
 //
 // Una entrada con página propia, como la exposición de las Conferencias (actividad.ts y components/ArticlePage.tsx),
 // necesita además sus rutas en `src/app/(es)/actividad/<slug>/` y `src/app/[lang]/actividad/<slug>/`, un objeto en
@@ -72,11 +72,10 @@ const entryDefs: EntryDef[] = [
 // ---------- Textos de la sección ----------
 
 type Texts = {
-  /** Título de la sección en la portada y de la página `/actividad/`. */
+  /** Título de la página `/actividad/`. */
   title: Tuple<string, 2>;
   text: string;
   read: string;
-  all: string;
   kinds: Record<EntryKind, string>;
   list: { metaTitle: string; description: string; back: string };
   /** Página de un artículo. */
@@ -88,7 +87,6 @@ const texts: Record<Locale, Texts> = {
     title: ["Actividad", "y publicaciones"],
     text: "Exposiciones, artículos y temas de estudio de Domingo Soto Gamé, en el cruce entre la investigación de incendios y la prueba pericial.",
     read: "Leer",
-    all: "Ver toda la actividad",
     kinds: { exposicion: "Exposición", articulo: "Artículo" },
     list: {
       metaTitle: "Actividad y publicaciones | NEXUS Chile",
@@ -109,7 +107,6 @@ const texts: Record<Locale, Texts> = {
     title: ["Activity", "and writing"],
     text: "Talks, articles and research topics by Domingo Soto Gamé, where fire investigation meets expert evidence.",
     read: "Read",
-    all: "See all activity",
     kinds: { exposicion: "Talk", articulo: "Article" },
     list: {
       metaTitle: "Activity and writing | NEXUS Chile",
@@ -130,7 +127,6 @@ const texts: Record<Locale, Texts> = {
     title: ["Atividade", "e publicações"],
     text: "Palestras, artigos e temas de estudo de Domingo Soto Gamé, no encontro entre a investigação de incêndios e a prova pericial.",
     read: "Ler",
-    all: "Ver toda a atividade",
     kinds: { exposicion: "Palestra", articulo: "Artigo" },
     list: {
       metaTitle: "Atividade e publicações | NEXUS Chile",

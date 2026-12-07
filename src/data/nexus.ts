@@ -126,8 +126,11 @@ type PhotoId = keyof typeof photoFiles;
 
 // Secciones con enlace en la barra y el pie, en el orden de la página. La barra no lleva Contacto: lo cubre el
 // botón "Solicitar asesoría" (revisión general, 12-11); el pie sí.
-const navHrefs = { servicios: "#servicios", perfil: "#perfil", metodo: "#metodo", actividad: "#actividad", contacto: "#contacto" } as const;
+// Actividad es una página aparte (`/actividad/`, 07-12), no una sección de la portada: su enlace no lleva `#`.
+const navHrefs = { servicios: "#servicios", perfil: "#perfil", metodo: "#metodo", actividad: "actividad/", contacto: "#contacto" } as const;
 type NavKey = keyof typeof navHrefs;
+/** Las secciones van como `#id` (en otra página se les antepone la portada); las páginas, con su ruta completa. */
+const navHref = (k: NavKey, locale: Locale) => (navHrefs[k].startsWith("#") ? navHrefs[k] : `${localeInfo[locale].path}${navHrefs[k]}`);
 const barNavKeys: NavKey[] = ["servicios", "perfil", "metodo", "actividad"];
 
 /**
@@ -944,8 +947,8 @@ function build(locale: Locale) {
     path: localeInfo[locale].path,
     site: { ...siteBase, ...t.site },
     links: { ...links, asesoria: whatsapp(t.whatsappText) },
-    navLinks: barNavKeys.map((k) => ({ key: k, href: navHrefs[k], label: t.nav.links[k] })),
-    footerLinks: (Object.keys(navHrefs) as NavKey[]).map((k) => ({ key: k, href: navHrefs[k], label: t.nav.links[k] })),
+    navLinks: barNavKeys.map((k) => ({ key: k, href: navHref(k, locale), label: t.nav.links[k] })),
+    footerLinks: (Object.keys(navHrefs) as NavKey[]).map((k) => ({ key: k, href: navHref(k, locale), label: t.nav.links[k] })),
     /** Las líneas de servicio con sus servicios, para el submenú de la barra. */
     serviceGroups: serviceGroupIds.map((id) => ({
       id,

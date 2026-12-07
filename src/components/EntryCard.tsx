@@ -2,7 +2,7 @@ import type { CSSProperties } from "react";
 import type { Entry } from "@/data/entradas";
 import { Arrow } from "./Arrow";
 
-// Ficha de una entrada de Actividad (el blog). La usan la portada y la página `/actividad/`.
+// Ficha de una entrada de Actividad (el blog), en la página `/actividad/`.
 //
 // Sigue el lenguaje del sitio y no el de una plantilla de tarjetas: no hay caja ni borde. Es la foto, con el mismo
 // tono cálido y la viñeta de PhotoBand, un hilo dorado y el texto directo sobre el fondo de la sección.
