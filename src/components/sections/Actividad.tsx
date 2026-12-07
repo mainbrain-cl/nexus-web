@@ -1,56 +1,56 @@
 "use client";
 
 import { Arrow } from "@/components/Arrow";
+import { EntryCard } from "@/components/EntryCard";
 import { useLocale } from "@/components/LocaleProvider";
-import { PhotoBand } from "@/components/ui/PhotoBand";
-import { Rich } from "@/components/ui/Rich";
 import { Container, Reveal, Section, SectionTitle } from "@/components/ui/primitives";
-import { activity } from "@/data/actividad";
+import { blog, entries, listPath } from "@/data/entradas";
 
-// Actividad (correo de Domingo, 25-11): su última exposición, con fotos, y los cuatro temas que prepara.
-// El resumen completo vive en su propia página (components/ArticlePage.tsx).
+// Actividad: el blog de NEXUS en la portada. Fichas de las tres entradas más recientes (la primera destacada) y
+// el enlace a `/actividad/`, que las muestra todas junto con los temas en preparación. Las entradas se suman en
+// data/entradas.ts.
 
 const TITLE_ID = "actividad-titulo";
+const ON_HOME = 3;
 
 export function Actividad() {
-  const { home, href, photos } = activity(useLocale());
+  const locale = useLocale();
+  const t = blog(locale);
+  const [first, ...rest] = entries(locale).slice(0, ON_HOME);
+
   return (
     <Section id="actividad" tone="humo" labelledBy={TITLE_ID}>
       <Container>
-        <div className="grid items-center gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:gap-x-[clamp(3rem,5.5vw,6rem)]">
+        <div className="flex flex-col gap-7 lg:flex-row lg:items-end lg:justify-between lg:gap-12">
           <div>
-            <SectionTitle id={TITLE_ID} lines={home.title} accent={1} size="md" />
+            <SectionTitle id={TITLE_ID} lines={t.title} accent={1} size="md" />
             <Reveal delay={0.15}>
-              <p className="mt-6 text-[1.25rem] leading-snug font-semibold text-hueso [text-wrap:balance]">{home.talk}</p>
-              <p className="mt-3 max-w-[46ch] text-[0.95rem] leading-relaxed whitespace-pre-line text-oro-claro">{home.event}</p>
-              <p className="mt-5 max-w-[52ch] text-[1.08rem] leading-relaxed text-hueso/85">
-                <Rich text={home.text} />
-              </p>
-              <a href={href} className="btn btn-oro mt-8 h-14 w-full px-8 text-[0.88rem] sm:w-auto">
-                {home.cta}
-                <Arrow className="btn-arrow size-4" />
-              </a>
+              <p className="mt-6 max-w-[56ch] text-[1.08rem] leading-relaxed text-gris">{t.text}</p>
             </Reveal>
           </div>
-          {/* La foto de relator manda; la de la sala la acompaña, más baja. */}
-          <div className="grid grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] items-end gap-3 sm:gap-4 lg:gap-5">
-            <PhotoBand {...photos.relator} position="50% 30%" className="aspect-[4/5]" />
-            <PhotoBand {...photos.codding} position="50% 25%" className="aspect-[3/2]" />
-          </div>
+          <Reveal delay={0.2} className="shrink-0">
+            <a href={listPath(locale)} className="btn btn-linea h-14 w-full px-8 text-[0.88rem] sm:w-auto">
+              {t.all}
+              <Arrow className="btn-arrow size-4" />
+            </a>
+          </Reveal>
         </div>
 
-        <div className="mt-[clamp(3rem,6vw,5rem)]">
-          <h3 className="text-[1.35rem] font-semibold text-hueso">{home.topicsTitle}</h3>
-          <p className="mt-2 max-w-[60ch] text-[1.02rem] leading-relaxed text-gris">{home.topicsText}</p>
-          <ul className="mt-7 grid gap-3 sm:grid-cols-2 sm:gap-4">
-            {home.topics.map((topic, i) => (
-              <Reveal as="li" key={topic.name} delay={i * 0.06} className="rounded-[1.25rem] bg-hueso/[0.045] p-6 sm:p-7">
-                <h4 className="text-[1.1rem] leading-snug font-semibold text-hueso [text-wrap:balance]">{topic.name}</h4>
-                <p className="mt-2.5 text-[0.98rem] leading-relaxed text-gris">{topic.text}</p>
+        {first && (
+          <Reveal delay={0.1} className="mt-[clamp(2.75rem,5.5vw,4.5rem)]">
+            <EntryCard entry={first} read={t.read} featured />
+          </Reveal>
+        )}
+
+        {rest.length > 0 && (
+          <ul className="mt-[clamp(3rem,6vw,4.5rem)] grid gap-14 sm:grid-cols-2 sm:gap-x-8 lg:gap-x-[clamp(2.5rem,4.5vw,4.5rem)]">
+            {rest.map((entry, i) => (
+              <Reveal as="li" key={entry.id} delay={i * 0.08} className="flex">
+                <EntryCard entry={entry} read={t.read} />
               </Reveal>
             ))}
           </ul>
-        </div>
+        )}
       </Container>
     </Section>
   );

@@ -1,4 +1,5 @@
-// Actividad: la última exposición de Domingo y los temas que está preparando.
+// Actividad: la exposición de Domingo en las 5as Conferencias (su artículo) y los temas que está preparando.
+// La lista de entradas del blog vive en entradas.ts.
 //
 // Fuentes (correo de Domingo del 25-11): la presentación "De la investigación al tribunal: el desafío jurídico del
 // informe pericial de incendios" (IAAI Capítulo 82 Chile, Villa Alemana, noviembre de 2026), el afiche de las
@@ -34,12 +35,8 @@ type PhotoId = keyof typeof photoFiles;
 type Block = { title: string; paragraphs: string[]; list?: { term: string; text: string }[]; closing?: string };
 
 type Texts = {
-  home: {
-    title: Tuple<string, 2>;
-    event: string;
-    talk: string;
-    text: string;
-    cta: string;
+  /** Temas en preparación: van en la página `/actividad/`. */
+  upcoming: {
     topicsTitle: string;
     topicsText: string;
     topics: Tuple<{ name: string; text: string }, 4>;
@@ -64,12 +61,7 @@ type Texts = {
 // ---------- Español ----------
 
 const es: Texts = {
-  home: {
-    title: ["De la investigación", "al tribunal"],
-    event: "5as Conferencias de Investigación de Incendios\nIAAI Capítulo 82 Chile · Villa Alemana, noviembre de 2026",
-    talk: "El desafío jurídico del informe pericial de incendios",
-    text: "Domingo Soto Gamé expuso ante el Capítulo 82 Chile de la IAAI sobre **cómo una investigación llega a ser prueba pericial** y qué necesita un juez para comprenderla y valorarla.",
-    cta: "Leer el resumen",
+  upcoming: {
     topicsTitle: "Temas en preparación",
     topicsText: "Lo que Domingo está estudiando, en el cruce entre lo técnico y lo jurídico.",
     topics: [
@@ -205,12 +197,7 @@ const es: Texts = {
 // ---------- English ----------
 
 const en: Texts = {
-  home: {
-    title: ["From investigation", "to the courtroom"],
-    event: "5th Fire Investigation Conferences\nIAAI Chapter 82 Chile · Villa Alemana, November 2026",
-    talk: "The legal challenge of the fire expert report",
-    text: "Domingo Soto Gamé spoke to IAAI Chapter 82 Chile about **how an investigation becomes expert evidence** and what a judge needs in order to understand and weigh it.",
-    cta: "Read the summary",
+  upcoming: {
     topicsTitle: "Topics in preparation",
     topicsText: "What Domingo is studying, where the technical meets the legal.",
     topics: [
@@ -349,12 +336,7 @@ const en: Texts = {
 // ---------- Português (Brasil) ----------
 
 const pt: Texts = {
-  home: {
-    title: ["Da investigação", "ao tribunal"],
-    event: "5as Conferências de Investigação de Incêndios\nIAAI Capítulo 82 Chile · Villa Alemana, novembro de 2026",
-    talk: "O desafio jurídico do laudo pericial de incêndios",
-    text: "Domingo Soto Gamé falou ao Capítulo 82 Chile da IAAI sobre **como uma investigação se torna prova pericial** e o que um juiz precisa para compreendê-la e valorá-la.",
-    cta: "Ler o resumo",
+  upcoming: {
     topicsTitle: "Temas em preparação",
     topicsText: "O que Domingo está estudando, no encontro entre o técnico e o jurídico.",
     topics: [

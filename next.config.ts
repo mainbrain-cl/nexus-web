@@ -14,13 +14,6 @@ const nextConfig: NextConfig = {
   },
   // Cabeceras de seguridad. La CSP lleva solo `frame-ancestors` (nadie puede incrustar el sitio en un iframe):
   // una CSP completa rompería Motion, WebGL o Turnstile.
-  // `/actividad/` no es una página: la lista vive en la portada.
-  async redirects() {
-    return [
-      { source: "/actividad", destination: "/#actividad", permanent: false },
-      { source: "/:lang(en|pt)/actividad", destination: "/:lang/#actividad", permanent: false },
-    ];
-  },
   async headers() {
     return [
       {
