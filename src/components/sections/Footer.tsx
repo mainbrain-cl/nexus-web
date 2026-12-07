@@ -31,7 +31,7 @@ export function Footer({ locale, home = "" }: { locale: Locale; home?: string })
             <ul className="grid grid-cols-2 gap-x-6 md:flex md:flex-col">
               {footerLinks.map((l) => (
                 <li key={l.href}>
-                  <a href={`${home}${l.href}`} className={linkClass}>
+                  <a href={l.href.startsWith("#") ? `${home}${l.href}` : l.href} className={linkClass}>
                     {l.label}
                   </a>
                 </li>

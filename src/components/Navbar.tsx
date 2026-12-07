@@ -213,6 +213,12 @@ export function Navbar() {
   const headerRef = useRef<HTMLElement>(null);
   const toggleRef = useRef<HTMLButtonElement>(null);
 
+  // Actividad fue una sección de la portada hasta el 07-12: un enlace viejo a `#actividad` lleva a su página.
+  const activityHref = navLinks.find((l) => l.key === "actividad")?.href;
+  useEffect(() => {
+    if (activityHref && window.location.hash === "#actividad") window.location.replace(activityHref);
+  }, [activityHref]);
+
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
     onScroll();
