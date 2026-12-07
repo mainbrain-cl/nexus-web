@@ -3,7 +3,8 @@
 import { useEffect, useRef, useState, type KeyboardEvent as ReactKeyboardEvent } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { contact, type Content } from "@/data/nexus";
-import { useContent } from "./LocaleProvider";
+import { localeInfo } from "@/data/idiomas";
+import { useContent, useLocale } from "./LocaleProvider";
 import { LanguageSwitcher } from "./LanguageSwitcher";
 import { Logo } from "./Logo";
 import { Arrow } from "./Arrow";
@@ -205,8 +206,23 @@ function ServicesMenu({
   );
 }
 
-export function Navbar() {
-  const { a11y, closing, links, navLinks, navCta, serviceGroups } = useContent();
+/**
+ * Barra principal. En la portada, sus enlaces llevan a las secciones (`#servicios`…). En otra página (`page`, la
+ * ruta sin prefijo de idioma, como `actividad/`) es la misma barra: los enlaces a secciones llevan a la portada,
+ * el fondo se ve desde el principio y el cambio de idioma lleva a la misma página.
+ */
+export function Navbar({ page }: { page?: string } = {}) {
+  const content = useContent();
+  const { a11y, closing, navCta } = content;
+  const locale = useLocale();
+  const home = page === undefined ? "" : localeInfo[locale].path;
+  /** Un `#seccion` desde otra página apunta a la portada. */
+  const to = (href: string) => (href.startsWith("#") ? `${home}${href}` : href);
+  const links = { ...content.links, formulario: to(content.links.formulario) };
+  const navLinks = content.navLinks.map((l) => ({ ...l, href: to(l.href) }));
+  const serviceGroups = content.serviceGroups.map((g) => ({ ...g, href: to(g.href) }));
+  /** El enlace de la página en la que se está (Actividad en `/actividad/` y sus entradas). */
+  const isCurrent = (key: string) => page !== undefined && page.startsWith(`${key}/`);
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const [hovered, setHovered] = useState<string | null>(null);
@@ -270,7 +286,7 @@ export function Navbar() {
     <header ref={headerRef} className="fixed inset-x-0 top-0 z-50">
       <div
         className={`absolute inset-0 -z-10 transition-[opacity,backdrop-filter] duration-700 ${
-          scrolled && !open ? "opacity-100 backdrop-blur-xl" : "opacity-0"
+          (scrolled || page !== undefined) && !open ? "opacity-100 backdrop-blur-xl" : "opacity-0"
         }`}
         style={{ background: "linear-gradient(180deg, rgba(18,15,13,.92), rgba(18,15,13,.72))" }}
         aria-hidden="true"
@@ -288,7 +304,7 @@ export function Navbar() {
           scrolled ? "py-3" : "py-4 sm:py-6"
         }`}
       >
-        <a href="#inicio" className="relative z-10 rounded-md text-[1.65rem] sm:text-[2.1rem]" onClick={() => setOpen(false)}>
+        <a href={to("#inicio")} className="relative z-10 rounded-md text-[1.65rem] sm:text-[2.1rem]" onClick={() => setOpen(false)}>
           <Logo />
         </a>
 
@@ -310,9 +326,12 @@ export function Navbar() {
                 <li key={l.href} className={`relative ${l.key === "actividad" ? "max-xl:hidden" : ""}`}>
                   <a
                     href={l.href}
+                    aria-current={isCurrent(l.key) ? "page" : undefined}
                     onMouseEnter={() => setHovered(l.href)}
                     onFocus={() => setHovered(l.href)}
-                    className="relative z-10 block rounded-full px-3 py-2.5 whitespace-nowrap xl:px-5 text-[0.97rem] font-medium text-hueso/90 transition-colors duration-300 hover:text-hueso"
+                    className={`relative z-10 block rounded-full px-3 py-2.5 whitespace-nowrap xl:px-5 text-[0.97rem] font-medium transition-colors duration-300 hover:text-hueso ${
+                      isCurrent(l.key) ? "text-oro-claro" : "text-hueso/90"
+                    }`}
                   >
                     {l.label}
                   </a>
@@ -321,7 +340,7 @@ export function Navbar() {
               ),
             )}
           </ul>
-          <LanguageSwitcher variant="bar" />
+          <LanguageSwitcher variant="bar" page={page} />
           <a href={links.formulario} className="btn btn-oro h-12 px-5 text-[0.9rem] tracking-[0.02em] whitespace-nowrap normal-case xl:px-7">
             {navCta}
             <Arrow className="btn-arrow size-4" />
@@ -332,6 +351,7 @@ export function Navbar() {
           {/* En el celular las banderas quedan en la barra; con el menú abierto se esconden, porque el menú trae las suyas */}
           <LanguageSwitcher
             variant="bar"
+            page={page}
             className={`transition-opacity duration-300 max-[359px]:hidden ${open ? "invisible opacity-0" : ""}`}
           />
           <button
@@ -385,8 +405,11 @@ export function Navbar() {
                 >
                   <a
                     href={l.href}
+                    aria-current={isCurrent(l.key) ? "page" : undefined}
                     onClick={() => setOpen(false)}
-                    className="font-display block py-1 text-[clamp(2.6rem,7.6svh,3.6rem)] leading-[1.05] uppercase italic text-hueso"
+                    className={`font-display block py-1 text-[clamp(2.6rem,7.6svh,3.6rem)] leading-[1.05] uppercase italic ${
+                      isCurrent(l.key) ? "text-oro-claro" : "text-hueso"
+                    }`}
                   >
                     {l.label}
                   </a>
@@ -416,7 +439,7 @@ export function Navbar() {
               exit={{ opacity: 0 }}
               transition={{ delay: 0.42, duration: 0.7, ease }}
             >
-              <LanguageSwitcher variant="menu" />
+              <LanguageSwitcher variant="menu" page={page} />
               <a href={links.formulario} className="btn btn-oro h-14 w-full shrink-0 text-[0.95rem]" onClick={() => setOpen(false)}>
                 {navCta}
                 <Arrow className="btn-arrow size-4" />

@@ -77,9 +77,9 @@ type Texts = {
   text: string;
   read: string;
   kinds: Record<EntryKind, string>;
-  list: { metaTitle: string; description: string; back: string };
+  list: { metaTitle: string; description: string };
   /** Página de un artículo. */
-  post: { by: string; back: string; cta: { title: string; text: string; label: string } };
+  post: { by: string; cta: { title: string; text: string; label: string } };
 };
 
 const texts: Record<Locale, Texts> = {
@@ -91,11 +91,9 @@ const texts: Record<Locale, Texts> = {
     list: {
       metaTitle: "Actividad y publicaciones | NEXUS Chile",
       description: "Exposiciones y artículos de Domingo Soto Gamé sobre investigación de incendios, informes periciales y prueba pericial en Chile.",
-      back: "Volver al inicio",
     },
     post: {
       by: "Por",
-      back: "Volver al inicio",
       cta: {
         title: "¿Necesita un perito de incendios para su caso?",
         text: "Cuéntele su caso directamente a Domingo Soto Gamé.",
@@ -111,11 +109,9 @@ const texts: Record<Locale, Texts> = {
     list: {
       metaTitle: "Activity and writing | NEXUS Chile",
       description: "Talks and articles by Domingo Soto Gamé on fire investigation, expert reports and expert evidence in Chile.",
-      back: "Back to home",
     },
     post: {
       by: "By",
-      back: "Back to home",
       cta: {
         title: "Do you need a fire expert for your case?",
         text: "Tell Domingo Soto Gamé about your case directly.",
@@ -131,11 +127,9 @@ const texts: Record<Locale, Texts> = {
     list: {
       metaTitle: "Atividade e publicações | NEXUS Chile",
       description: "Palestras e artigos de Domingo Soto Gamé sobre investigação de incêndios, laudos periciais e prova pericial no Chile.",
-      back: "Voltar ao início",
     },
     post: {
       by: "Por",
-      back: "Voltar ao início",
       cta: {
         title: "Precisa de um perito de incêndios para o seu caso?",
         text: "Conte seu caso diretamente a Domingo Soto Gamé.",

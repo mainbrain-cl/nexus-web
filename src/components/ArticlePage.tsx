@@ -6,7 +6,7 @@ import { contact, content } from "@/data/nexus";
 import { Arrow } from "./Arrow";
 import { LocaleProvider } from "./LocaleProvider";
 import { Footer } from "./sections/Footer";
-import { SubpageHeader } from "./SubpageHeader";
+import { Navbar } from "./Navbar";
 import { Rich } from "./ui/Rich";
 
 // Página del resumen de la exposición (`/actividad/…`, `/en/actividad/…`, `/pt/actividad/…`).
@@ -73,7 +73,9 @@ export function ArticlePage({ locale }: { locale: Locale }) {
   return (
     <LocaleProvider locale={locale}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema(locale)).replace(/</g, "\\u003c") }} />
-      <SubpageHeader locale={locale} page={talkSlug} back={article.back} />
+      <Navbar page={talkSlug} />
+      {/* La barra es fija, como en la portada: este espacio deja el contenido debajo de ella. */}
+      <div aria-hidden="true" className="h-20 sm:h-24" />
 
       <main id="contenido" className="bg-ceniza">
         <article className="mx-auto w-full max-w-[1240px] px-5 pt-[clamp(2rem,5vw,4rem)] pb-[clamp(4rem,8vw,7rem)] sm:px-8 lg:px-12">
