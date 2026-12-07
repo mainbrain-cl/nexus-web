@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
 import { activity, talkPath, talkPublished, talkSlug } from "@/data/actividad";
 import { localeInfo, locales, type Locale } from "@/data/idiomas";
+import { blog, listPath } from "@/data/entradas";
 import { contact, content } from "@/data/nexus";
 import { Arrow } from "./Arrow";
-import { LanguageSwitcher } from "./LanguageSwitcher";
 import { LocaleProvider } from "./LocaleProvider";
-import { Logo } from "./Logo";
 import { Footer } from "./sections/Footer";
+import { SubpageHeader } from "./SubpageHeader";
 import { Rich } from "./ui/Rich";
 
 // Página del resumen de la exposición (`/actividad/…`, `/en/actividad/…`, `/pt/actividad/…`).
@@ -68,31 +68,24 @@ const photoClass = "block w-full rounded-[1.25rem] object-cover sm:rounded-[1.75
 
 export function ArticlePage({ locale }: { locale: Locale }) {
   const { article, photos } = activity(locale);
-  const { a11y, navCta, site } = content[locale];
   const home = localeInfo[locale].path;
 
   return (
     <LocaleProvider locale={locale}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema(locale)).replace(/</g, "\\u003c") }} />
-      <header className="sticky top-0 z-50 bg-ceniza/90 backdrop-blur-xl">
-        <nav aria-label={a11y.mainNav} className="mx-auto flex max-w-[1240px] items-center justify-between gap-4 px-5 py-3 sm:px-8 lg:px-12">
-          <a href={home} className="inline-flex min-h-11 items-center rounded-md text-[1.65rem] sm:text-[2rem]" aria-label={`${site.name}, ${article.back}`}>
-            <Logo />
-          </a>
-          <div className="flex items-center gap-3.5">
-            <LanguageSwitcher variant="bar" page={talkSlug} />
-            <a href={`${home}#contacto`} className="btn btn-oro h-12 px-6 text-[0.9rem] whitespace-nowrap normal-case max-md:hidden">
-              {navCta}
-              <Arrow className="btn-arrow size-4" />
-            </a>
-          </div>
-        </nav>
-      </header>
+      <SubpageHeader locale={locale} page={talkSlug} back={article.back} />
 
       <main id="contenido" className="bg-ceniza">
         <article className="mx-auto w-full max-w-[1240px] px-5 pt-[clamp(2rem,5vw,4rem)] pb-[clamp(4rem,8vw,7rem)] sm:px-8 lg:px-12">
           <header className="grid items-center gap-10 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)] lg:gap-x-[clamp(3rem,5vw,5rem)]">
             <div>
+              <a
+                href={listPath(locale)}
+                className="mb-6 inline-flex min-h-11 items-center gap-2 rounded-md text-[0.9rem] font-semibold text-oro transition-colors hover:text-oro-claro"
+              >
+                <Arrow className="size-4 rotate-180" />
+                {blog(locale).title.join(" ")}
+              </a>
               <p className="max-w-[52ch] text-[0.95rem] leading-relaxed whitespace-pre-line text-oro-claro">{article.event}</p>
               <h1 className="mt-4 font-display text-[clamp(2.3rem,5vw,4.2rem)] leading-[0.95] text-hueso uppercase italic [text-wrap:balance]">{article.title}</h1>
               <p className="mt-6 max-w-[58ch] text-[1.15rem] leading-relaxed text-hueso/85">{article.lead}</p>
