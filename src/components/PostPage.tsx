@@ -7,7 +7,7 @@ import { contact, content } from "@/data/nexus";
 import { Arrow } from "./Arrow";
 import { LocaleProvider } from "./LocaleProvider";
 import { Footer } from "./sections/Footer";
-import { SubpageHeader } from "./SubpageHeader";
+import { Navbar } from "./Navbar";
 
 // Página de un artículo escrito (`/actividad/<slug>/`, con `/en/` y `/pt/`). Los textos están en articulos.ts.
 // Es texto para leer: una columna de ~68 caracteres, sin humo ni animaciones, armada entera en el servidor.
@@ -78,7 +78,9 @@ export function PostPage({ post, locale }: { post: Post; locale: Locale }) {
   return (
     <LocaleProvider locale={locale}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema(post, locale)).replace(/</g, "\\u003c") }} />
-      <SubpageHeader locale={locale} page={postSlug(post.slug)} back={b.post.back} />
+      <Navbar page={postSlug(post.slug)} />
+      {/* La barra es fija, como en la portada: este espacio deja el contenido debajo de ella. */}
+      <div aria-hidden="true" className="h-20 sm:h-24" />
 
       <main id="contenido" className="bg-ceniza">
         <article className="mx-auto w-full max-w-[1240px] px-5 pt-[clamp(2rem,5vw,4rem)] pb-[clamp(4rem,8vw,7rem)] sm:px-8 lg:px-12">
