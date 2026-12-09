@@ -1,12 +1,12 @@
 // Artículos escritos de Domingo Soto Gamé, publicados en Actividad (`/actividad/<slug>/`).
 //
-// Cómo sumar un artículo: agregar un objeto a `posts`, con sus textos en los tres idiomas. La página, la ficha en
-// la portada y en `/actividad/` y el sitemap salen solos de aquí.
+// Cómo sumar un artículo: agregar un objeto a `posts`, con sus textos en los tres idiomas (y su foto en
+// `public/actividad/`, si trae una). La página, la ficha en `/actividad/` y el sitemap salen solos de aquí.
 //
 // El texto en español es el de Domingo, tal como lo entrega. El inglés y el portugués son traducciones nuestras.
 
 import type { Locale } from "@/data/idiomas";
-import type { Content } from "@/data/nexus";
+import { content, type Content } from "@/data/nexus";
 
 /** Un párrafo, o una lista de definiciones (término en negrita y su explicación). */
 export type PostBlock = string | { list: { term: string; text: string }[] };
@@ -16,23 +16,107 @@ export type PostTexts = {
   metaTitle: string;
   /** Resumen para Google, las redes y la ficha (hasta 155 caracteres). */
   description: string;
-  /** Título y subtítulo: el subtítulo va en dorado, en una segunda línea. */
+  /** El título tal como lo escribe el autor: va en la ficha, en Google y al compartir. */
+  headline: string;
+  /** El mismo título partido para la página: el subtítulo va en dorado, en una segunda línea. */
   title: [string, string];
+  /** Texto alternativo de la foto, si es propia del artículo (las fotos del sitio ya traen el suyo). */
+  coverAlt?: string;
   body: PostBlock[];
+  /** Bibliografía, al final. */
+  references?: string[];
 };
+
+/** Foto propia del artículo, en `public/actividad/`. */
+type PostImage = { src: string; width: number; height: number };
 
 export type Post = {
   slug: string;
   /** Fecha de publicación en el sitio (AAAA-MM-DD). */
   published: string;
-  /** Foto del sitio que hace de portada (`content[locale].photos`). */
-  cover: keyof Content["photos"];
-  /** Encuadre de la portada (object-position). */
+  /**
+   * Portada: una foto del sitio (`content[locale].photos`) o una propia del artículo. Las propias son fotos de
+   * casos, de las que habla el texto: van enteras, sin recortar y sin el filtro cálido de las fotos del sitio.
+   */
+  cover: keyof Content["photos"] | PostImage;
+  /** Encuadre de la portada en la ficha (object-position). */
   position?: string;
   texts: Record<Locale, PostTexts>;
 };
 
+/** La portada de un artículo en un idioma, con su texto alternativo. `evidence`: foto del caso, va entera. */
+export function postCover(post: Post, locale: Locale) {
+  if (typeof post.cover === "string") return { ...content[locale].photos[post.cover], evidence: false };
+  return { ...post.cover, alt: post.texts[locale].coverAlt ?? "", evidence: true };
+}
+
 export const posts: Post[] = [
+  {
+    // Word "Seleccion_de_hipotesis_revision", recibido el 09-12. La foto viene en el Word: es la escena de la que
+    // habla el primer párrafo.
+    slug: "seleccion-de-hipotesis-metodo-cientifico-sesgos",
+    published: "2026-12-09",
+    cover: { src: "/actividad/seleccion-hipotesis.webp", width: 1024, height: 768 },
+    position: "50% 70%",
+    texts: {
+      es: {
+        metaTitle: "Selección de hipótesis y sesgos en incendios | NEXUS Chile",
+        description:
+          "Cómo el método científico de la NFPA 921 ayuda al investigador de incendios a evitar el sesgo de confirmación al seleccionar hipótesis.",
+        headline: "Selección de hipótesis: el método científico frente a los sesgos",
+        title: ["Selección de hipótesis", "El método científico frente a los sesgos"],
+        coverAlt:
+          "Sala de una vivienda después de un incendio: un calefactor a leña con el muro y el cielo dañados sobre él y, en primer plano, un sillón quemado.",
+        body: [
+          "En esta imagen se aprecian dos zonas con daños importantes: una sobre el calefactor y otra en el sillón, en el que se distingue una marca que sugiere una forma de «V». Estos daños, por sí solos, no permiten establecer el origen del incendio.",
+          "Un primer examen superficial de la escena podría llevar al investigador a dejarse llevar por la impresión que producen los daños en el sillón e incluso a formular prematuramente una hipótesis: la ignición del sillón por un cigarrillo o sus restos. El sesgo de confirmación podría llevarlo a concentrar sus esfuerzos en buscar datos que respalden esa hipótesis, desatendiendo aquellos que pudieran refutarla.",
+          "El método científico que recomienda la guía NFPA 921 permite reducir el riesgo de incurrir en este sesgo. El trabajo sistemático de investigación que propone lleva al investigador a recopilar objetivamente los datos disponibles, prestando atención a los hallazgos, patrones y marcas de la escena. Las declaraciones de testigos también son importantes para conocer la actividad humana previa al incendio y el comportamiento de este.",
+          "El análisis de los datos permite elaborar hipótesis que deben someterse a contrastación. Al respecto, la guía NFPA 921 (2024, apartado 4.3.7) advierte que no considerar hipótesis alternativas al aplicar el método científico constituye un error grave. El investigador debe preguntarse si existen otras hipótesis compatibles con los datos.",
+          "A partir de esto podemos concluir que existe una estrecha relación entre la recopilación de datos y el desarrollo de hipótesis alternativas. El método científico no debe entenderse como una aplicación lineal de pasos. La contrastación de hipótesis puede requerir una nueva revisión de la escena para obtener datos adicionales o reconsiderar los ya recopilados (NFPA 921, 2024, apartado 4.3.6).",
+          "En conclusión, el método científico debe orientar el trabajo desde el inicio de la investigación. La contrastación de hipótesis alternativas razonables no debe ser motivo de frustración para el investigador, sino parte de su trabajo. Debe, por sobre todo, ser objetivo en la recopilación y el análisis de los datos, así como en la elaboración y contrastación de las hipótesis. Si los datos no permiten discriminar entre las alternativas factibles, no corresponde forzar una conclusión.",
+        ],
+        references: ["National Fire Protection Association. (2024). NFPA 921: Guide for Fire and Explosion Investigations."],
+      },
+      // REVISAR: traducción nuestra, pendiente de que Domingo la apruebe.
+      en: {
+        metaTitle: "Hypothesis selection and bias in fire investigation | NEXUS Chile",
+        description:
+          "How the scientific method in NFPA 921 helps fire investigators avoid confirmation bias when selecting and testing hypotheses.",
+        headline: "Hypothesis selection: the scientific method versus bias",
+        title: ["Hypothesis selection", "The scientific method versus bias"],
+        coverAlt:
+          "Living room of a house after a fire: a wood-burning heater with damaged wall and ceiling above it and, in the foreground, a burned armchair.",
+        body: [
+          "This image shows two areas with significant damage: one above the heater and another on the armchair, where a mark suggesting a “V” shape can be seen. On their own, these damage patterns do not establish the origin of the fire.",
+          "A first, superficial examination of the scene could lead the investigator to be swayed by the impression the damage to the armchair creates, and even to formulate a hypothesis prematurely: the armchair ignited by a cigarette or its remains. Confirmation bias could lead them to focus their efforts on looking for data that support that hypothesis, while neglecting data that could refute it.",
+          "The scientific method recommended by the NFPA 921 guide reduces the risk of falling into this bias. The systematic investigative work it proposes leads the investigator to collect the available data objectively, paying attention to the findings, patterns and marks at the scene. Witness statements are also important for understanding human activity before the fire and how the fire behaved.",
+          "Analyzing the data makes it possible to develop hypotheses that must then be tested. On this point, NFPA 921 (2024, section 4.3.7) warns that failing to consider alternative hypotheses when applying the scientific method is a serious error. Investigators must ask themselves whether other hypotheses are consistent with the data.",
+          "From this we can conclude that there is a close relationship between data collection and the development of alternative hypotheses. The scientific method should not be understood as a linear application of steps. Testing hypotheses may require a new examination of the scene to obtain additional data or to reconsider the data already collected (NFPA 921, 2024, section 4.3.6).",
+          "In conclusion, the scientific method should guide the work from the start of the investigation. Testing reasonable alternative hypotheses should not be a source of frustration for investigators, but part of their work. Above all, they must be objective in collecting and analyzing the data, as well as in developing and testing hypotheses. If the data do not make it possible to distinguish between the feasible alternatives, a conclusion should not be forced.",
+        ],
+        references: ["National Fire Protection Association. (2024). NFPA 921: Guide for Fire and Explosion Investigations."],
+      },
+      // REVISAR: traducción nuestra, pendiente de que Domingo la apruebe.
+      pt: {
+        metaTitle: "Seleção de hipóteses e vieses em incêndios | NEXUS Chile",
+        description:
+          "Como o método científico da NFPA 921 ajuda o investigador de incêndios a evitar o viés de confirmação ao selecionar hipóteses.",
+        headline: "Seleção de hipóteses: o método científico diante dos vieses",
+        title: ["Seleção de hipóteses", "O método científico diante dos vieses"],
+        coverAlt:
+          "Sala de uma casa depois de um incêndio: um aquecedor a lenha com a parede e o teto danificados acima dele e, em primeiro plano, uma poltrona queimada.",
+        body: [
+          "Nesta imagem, observam-se duas zonas com danos importantes: uma sobre o aquecedor e outra na poltrona, na qual se distingue uma marca que sugere uma forma de «V». Esses danos, por si sós, não permitem estabelecer a origem do incêndio.",
+          "Um primeiro exame superficial da cena poderia levar o investigador a se deixar levar pela impressão causada pelos danos na poltrona e até a formular prematuramente uma hipótese: a ignição da poltrona por um cigarro ou seus restos. O viés de confirmação poderia levá-lo a concentrar seus esforços em buscar dados que sustentem essa hipótese, deixando de lado aqueles que poderiam refutá-la.",
+          "O método científico recomendado pelo guia NFPA 921 permite reduzir o risco de incorrer nesse viés. O trabalho sistemático de investigação que ele propõe leva o investigador a coletar objetivamente os dados disponíveis, prestando atenção aos achados, padrões e marcas da cena. Os depoimentos de testemunhas também são importantes para conhecer a atividade humana anterior ao incêndio e o comportamento deste.",
+          "A análise dos dados permite elaborar hipóteses que devem ser submetidas a teste. A esse respeito, o guia NFPA 921 (2024, item 4.3.7) adverte que não considerar hipóteses alternativas ao aplicar o método científico constitui um erro grave. O investigador deve se perguntar se existem outras hipóteses compatíveis com os dados.",
+          "A partir disso, podemos concluir que existe uma estreita relação entre a coleta de dados e o desenvolvimento de hipóteses alternativas. O método científico não deve ser entendido como uma aplicação linear de etapas. O teste de hipóteses pode exigir uma nova revisão da cena para obter dados adicionais ou reconsiderar os já coletados (NFPA 921, 2024, item 4.3.6).",
+          "Em conclusão, o método científico deve orientar o trabalho desde o início da investigação. O teste de hipóteses alternativas razoáveis não deve ser motivo de frustração para o investigador, mas parte de seu trabalho. Ele deve, acima de tudo, ser objetivo na coleta e na análise dos dados, assim como na elaboração e no teste das hipóteses. Se os dados não permitirem discriminar entre as alternativas viáveis, não cabe forçar uma conclusão.",
+        ],
+        references: ["National Fire Protection Association. (2024). NFPA 921: Guide for Fire and Explosion Investigations."],
+      },
+    },
+  },
   {
     // Word "Nexus_Articulo_Calificacion_Perito_NFPA_1033", recibido el 07-12. No trae imágenes: la portada es la
     // foto del informe pericial que ya usa el sitio.
@@ -44,6 +128,7 @@ export const posts: Post[] = [
         metaTitle: "Perito de incendios en Chile y la Norma NFPA 1033 | NEXUS Chile",
         description:
           "Qué distingue a un perito de incendios y por qué la Norma NFPA 1033 sirve como referente técnico para evaluar su idoneidad en Chile.",
+        headline: "Calificación del perito de incendios en Chile. Importancia de la Norma NFPA 1033",
         title: ["Calificación del perito de incendios en Chile", "Importancia de la Norma NFPA 1033"],
         body: [
           // El Word dice "Este es una materia": se corrigió la concordancia.
@@ -78,6 +163,7 @@ export const posts: Post[] = [
         metaTitle: "Fire expert witnesses in Chile and NFPA 1033 | NEXUS Chile",
         description:
           "What sets a fire expert apart, and why NFPA 1033 works as a technical benchmark for assessing an expert's suitability in Chile.",
+        headline: "The qualification of fire experts in Chile: why NFPA 1033 matters",
         title: ["The qualification of fire experts in Chile", "Why NFPA 1033 matters"],
         body: [
           "This is a matter that is not free from controversy. An expert's opinion is often treated as almost unquestionable, simply because they are an expert in a given science or art.",
@@ -111,6 +197,7 @@ export const posts: Post[] = [
         metaTitle: "Perito de incêndios no Chile e a Norma NFPA 1033 | NEXUS Chile",
         description:
           "O que distingue um perito de incêndios e por que a NFPA 1033 serve como referencial técnico para avaliar sua idoneidade no Chile.",
+        headline: "A qualificação do perito de incêndios no Chile. A importância da Norma NFPA 1033",
         title: ["A qualificação do perito de incêndios no Chile", "A importância da Norma NFPA 1033"],
         body: [
           "Este é um tema que não está isento de controvérsia. Muitas vezes, atribui-se à opinião do perito um caráter quase inquestionável, por sua condição de especialista em determinada ciência ou arte.",

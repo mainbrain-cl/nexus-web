@@ -11,9 +11,8 @@
 // Rige el mismo tono de nexus.ts: nada de confrontación, credibilidad con método y no con adjetivos.
 
 import { activity, talkPath, talkPublished } from "@/data/actividad";
-import { posts } from "@/data/articulos";
+import { postCover, posts } from "@/data/articulos";
 import { localeInfo, type Locale } from "@/data/idiomas";
-import { content } from "@/data/nexus";
 
 type Tuple<T, N extends number, R extends T[] = []> = R["length"] extends N ? R : Tuple<T, N, [...R, T]>;
 
@@ -63,7 +62,8 @@ const entryDefs: EntryDef[] = [
       position: post.position,
       card: (locale) => {
         const t = post.texts[locale];
-        return { title: t.title.join(". "), excerpt: t.description, cover: content[locale].photos[post.cover] };
+        const { src, width, height, alt } = postCover(post, locale);
+        return { title: t.headline, excerpt: t.description, cover: { src, width, height, alt } };
       },
     }),
   ),
@@ -79,7 +79,7 @@ type Texts = {
   kinds: Record<EntryKind, string>;
   list: { metaTitle: string; description: string };
   /** Página de un artículo. */
-  post: { by: string; cta: { title: string; text: string; label: string } };
+  post: { by: string; references: string; cta: { title: string; text: string; label: string } };
 };
 
 const texts: Record<Locale, Texts> = {
@@ -94,6 +94,7 @@ const texts: Record<Locale, Texts> = {
     },
     post: {
       by: "Por",
+      references: "Referencias",
       cta: {
         title: "¿Necesita un perito de incendios para su caso?",
         text: "Cuéntele su caso directamente a Domingo Soto Gamé.",
@@ -112,6 +113,7 @@ const texts: Record<Locale, Texts> = {
     },
     post: {
       by: "By",
+      references: "References",
       cta: {
         title: "Do you need a fire expert for your case?",
         text: "Tell Domingo Soto Gamé about your case directly.",
@@ -130,6 +132,7 @@ const texts: Record<Locale, Texts> = {
     },
     post: {
       by: "Por",
+      references: "Referências",
       cta: {
         title: "Precisa de um perito de incêndios para o seu caso?",
         text: "Conte seu caso diretamente a Domingo Soto Gamé.",

@@ -1,6 +1,6 @@
 import type { CSSProperties } from "react";
 import type { Metadata } from "next";
-import type { Post } from "@/data/articulos";
+import { postCover, type Post } from "@/data/articulos";
 import { blog, formatDate, listPath, postPath, postSlug } from "@/data/entradas";
 import { localeInfo, locales, type Locale } from "@/data/idiomas";
 import { contact, content } from "@/data/nexus";
@@ -17,9 +17,9 @@ const PHOTO_FILTER = "brightness(.86) saturate(.85) contrast(1.04)";
 /** Reemplaza la canónica, los hreflang y Open Graph de la portada, que se heredan del layout. */
 export function postMetadata(post: Post, locale: Locale): Metadata {
   const t = post.texts[locale];
-  const cover = content[locale].photos[post.cover];
+  const cover = postCover(post, locale);
   const image = { url: cover.src, width: cover.width, height: cover.height, alt: cover.alt };
-  const headline = t.title.join(". ");
+  const headline = t.headline;
   return {
     title: t.metaTitle,
     description: t.description,
@@ -55,11 +55,11 @@ function schema(post: Post, locale: Locale) {
     "@context": "https://schema.org",
     "@type": "BlogPosting",
     "@id": `${url}#articulo`,
-    headline: t.title.join(". "),
+    headline: t.headline,
     description: t.description,
     inLanguage: localeInfo[locale].htmlLang,
     datePublished: post.published,
-    image: `${site}${content[locale].photos[post.cover].src}`,
+    image: `${site}${postCover(post, locale).src}`,
     mainEntityOfPage: url,
     isPartOf: { "@type": "Blog", "@id": `${site}${listPath(locale)}#blog` },
     // Lo escribe Domingo; lo publica NEXUS.
@@ -71,7 +71,7 @@ function schema(post: Post, locale: Locale) {
 export function PostPage({ post, locale }: { post: Post; locale: Locale }) {
   const t = post.texts[locale];
   const b = blog(locale);
-  const cover = content[locale].photos[post.cover];
+  const cover = postCover(post, locale);
   const { role } = content[locale].profile;
   const home = localeInfo[locale].path;
 
@@ -105,6 +105,9 @@ export function PostPage({ post, locale }: { post: Post; locale: Locale }) {
             </p>
           </header>
 
+          {/* Foto del sitio: de ancho completo, recortada, con el tono cálido y la viñeta. Una foto del caso va
+              entera y sin filtro, sobre la columna del texto (abajo). */}
+          {!cover.evidence && (
           <div className="relative isolate mt-[clamp(2rem,4vw,3rem)] aspect-[16/9] overflow-hidden rounded-[1.25rem] sm:rounded-[1.75rem] lg:aspect-[21/9]">
             {/* eslint-disable-next-line @next/next/no-img-element -- sin optimizador de imágenes */}
             <img
@@ -122,9 +125,21 @@ export function PostPage({ post, locale }: { post: Post; locale: Locale }) {
               style={{ background: "radial-gradient(120% 90% at 50% 45%, transparent 55%, rgba(18,15,13,.5) 100%)" }}
             />
           </div>
+          )}
 
           <div className="mt-[clamp(2.5rem,5vw,4rem)] grid gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,20rem)] lg:gap-x-[clamp(3rem,5vw,5rem)]">
             <div className="max-w-[68ch]">
+              {cover.evidence && (
+                // eslint-disable-next-line @next/next/no-img-element -- sin optimizador de imágenes
+                <img
+                  src={cover.src}
+                  alt={cover.alt}
+                  width={cover.width}
+                  height={cover.height}
+                  fetchPriority="high"
+                  className="mb-8 block h-auto w-full rounded-[1.25rem] sm:rounded-[1.75rem]"
+                />
+              )}
               {t.body.map((block, i) =>
                 typeof block === "string" ? (
                   <p
@@ -143,6 +158,17 @@ export function PostPage({ post, locale }: { post: Post; locale: Locale }) {
                     ))}
                   </dl>
                 ),
+              )}
+
+              {t.references && (
+                <section className="mt-12 border-t border-hueso/10 pt-6">
+                  <h2 className="text-[1rem] font-semibold text-hueso">{b.post.references}</h2>
+                  <ul className="mt-3 grid gap-2 text-[0.95rem] leading-relaxed text-gris">
+                    {t.references.map((r) => (
+                      <li key={r}>{r}</li>
+                    ))}
+                  </ul>
+                </section>
               )}
             </div>
 
