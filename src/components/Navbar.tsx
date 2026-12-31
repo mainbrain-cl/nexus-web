@@ -209,9 +209,10 @@ function ServicesMenu({
 /**
  * Barra principal. En la portada, sus enlaces llevan a las secciones (`#servicios`…). En otra página (`page`, la
  * ruta sin prefijo de idioma, como `actividad/`) es la misma barra: los enlaces a secciones llevan a la portada,
- * el fondo se ve desde el principio y el cambio de idioma lleva a la misma página.
+ * el fondo se ve desde el principio y el cambio de idioma lleva a la misma página. `languages={false}` quita las
+ * banderas en una página que solo existe en español (la encuesta de satisfacción).
  */
-export function Navbar({ page }: { page?: string } = {}) {
+export function Navbar({ page, languages = true }: { page?: string; languages?: boolean } = {}) {
   const content = useContent();
   const { a11y, closing, navCta } = content;
   const locale = useLocale();
@@ -340,7 +341,7 @@ export function Navbar({ page }: { page?: string } = {}) {
               ),
             )}
           </ul>
-          <LanguageSwitcher variant="bar" page={page} />
+          {languages && <LanguageSwitcher variant="bar" page={page} />}
           <a href={links.formulario} className="btn btn-oro h-12 px-5 text-[0.9rem] tracking-[0.02em] whitespace-nowrap normal-case xl:px-7">
             {navCta}
             <Arrow className="btn-arrow size-4" />
@@ -349,11 +350,13 @@ export function Navbar({ page }: { page?: string } = {}) {
 
         <div className="relative z-10 flex items-center gap-2.5 lg:hidden">
           {/* En el celular las banderas quedan en la barra; con el menú abierto se esconden, porque el menú trae las suyas */}
-          <LanguageSwitcher
-            variant="bar"
-            page={page}
-            className={`transition-opacity duration-300 max-[359px]:hidden ${open ? "invisible opacity-0" : ""}`}
-          />
+          {languages && (
+            <LanguageSwitcher
+              variant="bar"
+              page={page}
+              className={`transition-opacity duration-300 max-[359px]:hidden ${open ? "invisible opacity-0" : ""}`}
+            />
+          )}
           <button
             ref={toggleRef}
             type="button"
@@ -439,7 +442,7 @@ export function Navbar({ page }: { page?: string } = {}) {
               exit={{ opacity: 0 }}
               transition={{ delay: 0.42, duration: 0.7, ease }}
             >
-              <LanguageSwitcher variant="menu" page={page} />
+              {languages && <LanguageSwitcher variant="menu" page={page} />}
               <a href={links.formulario} className="btn btn-oro h-14 w-full shrink-0 text-[0.95rem]" onClick={() => setOpen(false)}>
                 {navCta}
                 <Arrow className="btn-arrow size-4" />
