@@ -51,11 +51,17 @@ export function Cabecera() {
       <p className="text-[0.8rem] font-semibold tracking-[0.22em] text-oro-claro uppercase">{s.eyebrow}</p>
       <h1
         ref={ref}
-        className="mt-6 font-display text-[clamp(3.1rem,9vw,7.25rem)] leading-[0.86] uppercase italic [font-kerning:none]"
+        className="mt-6 font-display text-[clamp(2.6rem,17vw,5rem)] leading-[0.86] uppercase italic [font-kerning:none] sm:text-[clamp(1.9rem,10.4vw,6.75rem)]"
         style={{ opacity: 0.92 }}
       >
         <span className="sr-only">{s.title.join(" ")}</span>
-        <span aria-hidden="true" className="block">
+        {/* Tres líneas en el celular y dos desde tablet; el texto real va una sola vez, en el sr-only. */}
+        <span aria-hidden="true" className="block sm:hidden">
+          {s.titleMobile.map((line, i) => (
+            <ClosingLine key={line} text={line} start={LINE_START[i] ?? 0} lit={lit} />
+          ))}
+        </span>
+        <span aria-hidden="true" className="hidden sm:block">
           {s.title.map((line, i) => (
             <ClosingLine key={line} text={line} start={LINE_START[i] ?? 0} lit={lit} />
           ))}
