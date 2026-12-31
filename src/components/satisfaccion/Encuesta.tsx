@@ -293,7 +293,8 @@ export function Encuesta() {
 
   if (phase === "done") {
     return (
-      <div className={`${PANEL} mt-12 flex max-w-[920px] flex-col items-center px-6 py-[clamp(2.5rem,6vw,4.5rem)] text-center`}>
+      // El marco sin su `text-left`: el agradecimiento va centrado también cuando el título se parte (celular).
+      <div className={`${PANEL.replace(" text-left", "")} mt-12 flex max-w-[920px] flex-col items-center px-6 py-[clamp(2.5rem,6vw,4.5rem)] text-center`}>
         <SealCheck weight="duotone" aria-hidden="true" className="size-14 text-oro-claro drop-shadow-[0_0_14px_rgba(255,122,42,0.45)]" />
         <h2 ref={doneRef} tabIndex={-1} className="mt-6 scroll-mt-32 font-display text-[clamp(2.2rem,5vw,3.4rem)] leading-[0.95] text-hueso uppercase italic outline-none [text-wrap:balance]">
           {s.done.title}
@@ -323,7 +324,8 @@ export function Encuesta() {
   return (
     <>
     {/* La introducción solo acompaña a las preguntas: al terminar queda el agradecimiento. */}
-    <p className="mt-8 max-w-[52ch] text-[1.1rem] leading-relaxed text-hueso/85 [text-wrap:balance] sm:text-[1.15rem]">{s.intro}</p>
+    {/* Una sola línea en pantallas anchas; en el celular se parte en dos. */}
+    <p className="mt-8 max-w-[52ch] text-[1.1rem] leading-relaxed text-hueso/85 [text-wrap:balance] sm:text-[1.15rem] lg:max-w-none lg:whitespace-nowrap">{s.intro}</p>
     <form
       onSubmit={submit}
       noValidate

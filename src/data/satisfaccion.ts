@@ -35,8 +35,9 @@ export const satisfaction = {
   metaTitle: "Encuesta de satisfacción · NEXUS",
   description: "Cuéntenos cómo fue su experiencia con el servicio de NEXUS.",
   eyebrow: "Encuesta de satisfacción",
-  // Tres líneas cortas: el título va en letras grandes y ninguna línea se corta, tampoco en el celular.
-  title: ["Su opinión", "nos ayuda", "a mejorar"],
+  // Dos líneas en pantallas anchas y tres en el celular, donde así la letra puede ir más grande.
+  title: ["Su opinión", "nos ayuda a mejorar"],
+  titleMobile: ["Su opinión", "nos ayuda", "a mejorar"],
   intro: "Gracias por confiar en NEXUS. Son cinco preguntas y toma un par de minutos.",
   direct: "¿Prefiere conversarlo directamente?",
   optional: "opcional",
