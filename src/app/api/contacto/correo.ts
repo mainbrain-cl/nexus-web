@@ -28,7 +28,7 @@ const es = getFormTexts("es");
 export const ASSET_BASE = "https://nexuschile.net/correo";
 const LOGO = { width: 124, height: 40 };
 
-const escapeHtml = (s: string) =>
+export const escapeHtml = (s: string) =>
   s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
 
 /** Desactiva enlaces y dominios para que el cliente de correo no los convierta en enlaces. */
@@ -88,7 +88,7 @@ const label = <T extends { id: string; label: string }>(list: T[], id: string) =
 
 
 /** Fecha y hora de Chile, en 24 horas: larga para el cuerpo (`20 de noviembre de 2026, 14:32`) y corta para el asunto. */
-function chileDate(sentAt: Date) {
+export function chileDate(sentAt: Date) {
   const p = Object.fromEntries(
     new Intl.DateTimeFormat("es-CL", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit", hourCycle: "h23", timeZone: "America/Santiago" })
       .formatToParts(sentAt)
