@@ -1,12 +1,17 @@
 import type { Metadata } from "next";
-import { localeInfo } from "@/data/idiomas";
 import { content } from "@/data/nexus";
 import { satisfaction, satisfactionPath } from "@/data/satisfaccion";
-import { Logo } from "./Logo";
+import { LocaleProvider } from "./LocaleProvider";
+import { Navbar } from "./Navbar";
+import { Footer } from "./sections/Footer";
+import { Container } from "./ui/primitives";
+import { Cabecera, Canales, Fondo } from "./satisfaccion/Decorado";
 import { Encuesta } from "./satisfaccion/Encuesta";
 
-// Encuesta de satisfacción (`/formulario-satisfaccion/`). Página interna, para compartir por enlace: sin la barra
-// del sitio (solo el logo, que lleva a la portada), sin versiones en otros idiomas y con `noindex`.
+// Encuesta de satisfacción (`/formulario-satisfaccion/`). Página interna, para compartir por enlace: no está en el
+// menú ni en el sitemap, solo existe en español (la barra va sin banderas) y lleva `noindex`.
+// Se ve como el cierre de la portada: humo, brasas, el título encendido y la encuesta en el mismo marco del
+// formulario de contacto.
 
 const { og, site } = content.es;
 
@@ -28,25 +33,22 @@ export const satisfactionMetadata: Metadata = {
 };
 
 export function SatisfactionPage() {
-  const s = satisfaction;
   return (
-    <main id="contenido" className="min-h-[100svh] bg-ceniza">
-      <div className="mx-auto w-full max-w-[1440px] px-5 py-4 sm:px-8 sm:py-6 lg:px-[8.5vw] xl:px-[min(8.5vw,140px)]">
-        <a href={localeInfo.es.path} className="inline-flex min-h-11 items-center rounded-md text-[1.65rem] sm:text-[2.1rem]" aria-label={`NEXUS, ${s.back}`}>
-          <Logo />
-        </a>
-      </div>
+    <LocaleProvider locale="es">
+      <Navbar page={satisfactionPath.slice(1)} languages={false} />
 
-      <div className="mx-auto w-full max-w-[52rem] px-5 pt-[clamp(2rem,6vw,5rem)] pb-[clamp(4rem,8vw,7rem)] sm:px-8">
-        <p className="text-[0.8rem] font-semibold tracking-[0.18em] text-oro-claro uppercase">{s.eyebrow}</p>
-        <h1 className="mt-4 font-display text-[clamp(2.4rem,6vw,4.4rem)] leading-[0.95] text-hueso uppercase italic [text-wrap:balance]">
-          {s.title[0]}
-          <span className="block text-oro-claro">{s.title[1]}</span>
-        </h1>
-        <span aria-hidden="true" className="mt-8 block h-px w-[clamp(72px,8vw,120px)] bg-gradient-to-r from-oro-claro via-oro/60 to-transparent" />
+      <main id="contenido" className="relative isolate overflow-clip bg-humo">
+        <Fondo />
+        {/* La barra es fija, como en la portada: este espacio deja el contenido debajo de ella. */}
+        <div aria-hidden="true" className="h-20 sm:h-24" />
+        <Container className="flex flex-col items-center pt-[clamp(2.5rem,6vw,5rem)] pb-[clamp(4.5rem,9vw,7.5rem)] text-center">
+          <Cabecera />
+          <Encuesta />
+          <Canales />
+        </Container>
+      </main>
 
-        <Encuesta />
-      </div>
-    </main>
+      <Footer locale="es" home="/" />
+    </LocaleProvider>
   );
 }

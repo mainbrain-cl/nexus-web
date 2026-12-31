@@ -23,7 +23,7 @@ const LINE_START = [0.1, 0.42];
  * arrancan al aplicarse la clase, la ignición ocurre justo cuando el visitante llega, no al cargar la página.
  * La textura se alinea a la línea completa midiendo cada letra, igual que en la hero.
  */
-function ClosingLine({ text, start, lit }: { text: string; start: number; lit: boolean }) {
+export function ClosingLine({ text, start, lit }: { text: string; start: number; lit: boolean }) {
   const ref = useRef<HTMLSpanElement>(null);
   const chars = Array.from(text);
 
@@ -70,7 +70,7 @@ function ClosingLine({ text, start, lit }: { text: string; start: number; lit: b
 }
 
 /** Celda de canal: rótulo pequeño arriba y el dato abajo. Si hay enlace, toda la celda es el toque. */
-function Channel({ icon, label, value, href }: { icon: ReactNode; label: string; value: string; href?: string }) {
+export function Channel({ icon, label, value, href }: { icon: ReactNode; label: string; value: string; href?: string }) {
   const body = (
     <>
       {icon}

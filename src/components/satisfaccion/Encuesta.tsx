@@ -36,6 +36,12 @@ const INPUT =
   "w-full border border-hueso/15 bg-ceniza/70 px-5 text-[1.02rem] text-hueso placeholder:text-gris/55 transition-[border-color,box-shadow] duration-300 focus-visible:outline-none focus:border-oro-claro focus:shadow-[0_0_0_3px_rgba(224,192,143,0.22)]";
 const OPTION =
   "group flex cursor-pointer items-center gap-4 rounded-[1.1rem] border px-5 py-4 text-[1.02rem] leading-snug transition-[background-color,border-color,color] duration-300 has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-4 has-[:focus-visible]:outline-oro-claro";
+/** El mismo marco del formulario de contacto de la portada. */
+const PANEL =
+  "relative w-full border border-hueso/[0.09] max-sm:-mx-5 max-sm:w-[calc(100%+2.5rem)] max-sm:border-x-0 bg-humo/85 text-left backdrop-blur-sm before:absolute before:inset-x-0 before:-top-px before:h-px before:bg-gradient-to-r before:from-transparent before:via-oro/80 before:to-transparent";
+/** Brillo de brasa de lo elegido, como en el formulario de contacto. */
+const GLOW = "shadow-[0_0_12px_2px_rgba(255,122,42,0.45)]";
+const TOTAL = 5;
 const OFF = "border-hueso/[0.12] bg-ceniza/40 text-hueso/90 hover:border-oro/60 hover:bg-oro/[0.06] hover:text-hueso";
 const ON = "border-oro bg-oro/[0.13] text-hueso";
 
@@ -50,18 +56,18 @@ function errorsOf(d: Data): Errors {
   return e;
 }
 
-const TITLE = "flex gap-3 text-[1.15rem] leading-snug font-semibold text-hueso [text-wrap:pretty]";
+const TITLE = "block w-full";
 
-/** Número y texto de una pregunta. Va dentro de un `<legend>` o de un `<label>`. */
+/** Rótulo "Pregunta n de 5" y texto de la pregunta, como los pasos del formulario de contacto. Va dentro de un `<legend>` o de un `<label>`. */
 function Title({ n, text, optional }: { n: number; text: string; optional?: boolean }) {
   return (
     <>
-      <span aria-hidden="true" className="font-display text-[1.35rem] leading-none text-oro italic">
-        {n}
+      <span className="block text-[0.74rem] font-semibold tracking-[0.2em] text-oro uppercase">
+        Pregunta {n} de {TOTAL}
       </span>
-      <span>
+      <span className="mt-3 block font-display text-[clamp(1.6rem,2.8vw,2.15rem)] leading-[1.02] text-hueso uppercase italic [text-wrap:balance]">
         {text}
-        {optional && <span className="ml-2 text-[0.85rem] font-normal text-gris">({s.optional})</span>}
+        {optional && <span className="ml-3 font-sans text-[0.85rem] font-normal tracking-normal text-gris normal-case not-italic">({s.optional})</span>}
       </span>
     </>
   );
@@ -100,7 +106,9 @@ function Scale(props: {
   const values = Array.from({ length: to - from + 1 }, (_, i) => from + i);
   const errorId = `${name}-error`;
   return (
-    <fieldset id={name} aria-describedby={error ? errorId : undefined} className="scroll-mt-8">
+    // Envuelta en un div: el hilo que separa las preguntas no puede ir en el fieldset, cuyo borde superior pasa por la leyenda.
+    <div>
+    <fieldset id={name} aria-describedby={error ? errorId : undefined} className="scroll-mt-32">
       <Legend n={n} text={label} />
       <div className={`mt-5 grid gap-2 ${values.length > 5 ? "grid-cols-6 sm:grid-cols-11" : "grid-cols-5"}`}>
         {values.map((v) => {
@@ -108,8 +116,8 @@ function Scale(props: {
           return (
             <label
               key={v}
-              className={`flex h-14 cursor-pointer items-center justify-center rounded-[0.9rem] border text-[1.15rem] font-semibold tabular-nums transition-[background-color,border-color,color] duration-300 has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-4 has-[:focus-visible]:outline-oro-claro ${
-                on ? "border-oro-claro bg-oro-claro text-ceniza" : error ? `border-brasa/60 ${OFF}` : OFF
+              className={`flex h-14 cursor-pointer items-center justify-center rounded-[0.9rem] border text-[1.15rem] font-semibold tabular-nums transition-[background-color,border-color,color,box-shadow] duration-300 has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-4 has-[:focus-visible]:outline-oro-claro ${
+                on ? `border-oro-claro bg-oro-claro text-ceniza ${GLOW}` : error ? `border-brasa/60 ${OFF}` : OFF
               }`}
             >
               <input type="radio" name={name} value={v} checked={on} onChange={() => onChange(v)} className="sr-only" />
@@ -128,6 +136,7 @@ function Scale(props: {
       </div>
       <ErrorText id={errorId} text={error} />
     </fieldset>
+    </div>
   );
 }
 
@@ -148,7 +157,9 @@ function Choice<T extends string>(props: {
   const errorId = `${name}-error`;
   const otherId = `${name}-otro`;
   return (
-    <fieldset id={name} aria-describedby={error ? errorId : undefined} className="scroll-mt-8">
+    // Envuelta en un div: el hilo que separa las preguntas no puede ir en el fieldset, cuyo borde superior pasa por la leyenda.
+    <div>
+    <fieldset id={name} aria-describedby={error ? errorId : undefined} className="scroll-mt-32">
       <Legend n={n} text={label} />
       <div className="mt-5 grid gap-2.5 sm:grid-cols-2">
         {options.map((o) => {
@@ -158,8 +169,8 @@ function Choice<T extends string>(props: {
               <input type="radio" name={name} value={o.id} checked={on} onChange={() => onChange(o.id)} className="sr-only" />
               <span
                 aria-hidden="true"
-                className={`grid size-[1.35rem] shrink-0 place-items-center rounded-full border transition-[background-color,border-color] duration-300 ${
-                  on ? "border-oro-claro bg-oro-claro" : "border-hueso/30 group-hover:border-oro/70"
+                className={`grid size-[1.35rem] shrink-0 place-items-center rounded-full border transition-[background-color,border-color,box-shadow] duration-300 ${
+                  on ? `border-oro-claro bg-oro-claro ${GLOW}` : "border-hueso/30 group-hover:border-oro/70"
                 }`}
               >
                 <Check weight="bold" className={`size-3 text-ceniza ${on ? "opacity-100" : "opacity-0"}`} />
@@ -187,6 +198,7 @@ function Choice<T extends string>(props: {
       )}
       <ErrorText id={errorId} text={error} />
     </fieldset>
+    </div>
   );
 }
 
@@ -214,7 +226,9 @@ export function Encuesta() {
   }, []);
 
   useEffect(() => {
-    if (phase === "done") doneRef.current?.focus();
+    if (phase !== "done") return;
+    doneRef.current?.focus({ preventScroll: true });
+    doneRef.current?.scrollIntoView({ behavior: "smooth", block: "center" });
   }, [phase]);
 
   const set = <K extends keyof Data>(k: K, v: Data[K]) => {
@@ -264,7 +278,6 @@ export function Encuesta() {
       const body = (await res.json().catch(() => null)) as { ok?: boolean; error?: string } | null;
       if (res.ok && body?.ok) {
         setPhase("done");
-        window.scrollTo({ top: 0, behavior: "smooth" });
         return;
       }
       error = body?.error === "limite" ? "limite" : res.status >= 500 ? "envio" : "red";
@@ -280,12 +293,12 @@ export function Encuesta() {
 
   if (phase === "done") {
     return (
-      <div className="mt-10 rounded-[1.5rem] bg-humo p-7 sm:p-10">
-        <SealCheck weight="duotone" aria-hidden="true" className="size-12 text-oro-claro" />
-        <h2 ref={doneRef} tabIndex={-1} className="mt-5 font-display text-[clamp(2rem,4.5vw,3rem)] leading-[0.95] text-hueso uppercase italic outline-none">
+      <div className={`${PANEL} mt-12 flex max-w-[920px] flex-col items-center px-6 py-[clamp(2.5rem,6vw,4.5rem)] text-center`}>
+        <SealCheck weight="duotone" aria-hidden="true" className="size-14 text-oro-claro drop-shadow-[0_0_14px_rgba(255,122,42,0.45)]" />
+        <h2 ref={doneRef} tabIndex={-1} className="mt-6 scroll-mt-32 font-display text-[clamp(2.2rem,5vw,3.4rem)] leading-[0.95] text-hueso uppercase italic outline-none [text-wrap:balance]">
           {s.done.title}
         </h2>
-        <p className="mt-5 max-w-[52ch] text-[1.1rem] leading-relaxed text-gris">
+        <p className="mt-6 max-w-[46ch] text-[1.1rem] leading-relaxed text-gris [text-wrap:balance]">
           {s.done.text}{" "}
           <a href={links.email} className="font-semibold text-oro-claro underline decoration-oro/40 underline-offset-4 hover:decoration-oro-claro">
             {contact.email}
@@ -310,13 +323,12 @@ export function Encuesta() {
   return (
     <>
     {/* La introducción solo acompaña a las preguntas: al terminar queda el agradecimiento. */}
-    <p className="mt-6 max-w-[52ch] text-[1.1rem] leading-relaxed text-gris">{s.intro}</p>
-    <form onSubmit={submit} noValidate className="relative mt-12 grid gap-12">
-      {/* Trampa para robots: invisible para las personas y fuera del orden de tabulación. */}
-      <div aria-hidden="true" className="absolute -left-[9999px] h-px w-px overflow-hidden">
-        <label htmlFor={`${uid}-web`}>Sitio web</label>
-        <input ref={honeypotRef} id={`${uid}-web`} name="web" type="text" tabIndex={-1} autoComplete="off" defaultValue="" />
-      </div>
+    <p className="mt-8 max-w-[52ch] text-[1.1rem] leading-relaxed text-hueso/85 [text-wrap:balance] sm:text-[1.15rem]">{s.intro}</p>
+    <form
+      onSubmit={submit}
+      noValidate
+      className={`${PANEL} mt-12 grid max-w-[920px] gap-10 px-[clamp(1.25rem,4.5vw,3.25rem)] py-[clamp(2rem,4.5vw,3.25rem)] [&>*+*]:border-t [&>*+*]:border-hueso/10 [&>*+*]:pt-10`}
+    >
 
       <Scale
         n={1}
@@ -396,6 +408,12 @@ export function Encuesta() {
           {phase === "sending" ? s.sending : s.send}
           <Arrow className="btn-arrow size-4" />
         </button>
+      </div>
+
+      {/* Trampa para robots: invisible para las personas y fuera del orden de tabulación. */}
+      <div aria-hidden="true" className="absolute -left-[9999px] h-px w-px overflow-hidden">
+        <label htmlFor={`${uid}-web`}>Sitio web</label>
+        <input ref={honeypotRef} id={`${uid}-web`} name="web" type="text" tabIndex={-1} autoComplete="off" defaultValue="" />
       </div>
     </form>
     </>
